@@ -66,25 +66,20 @@ def build_front_matter_and_ch123(doc):
     s0 = doc.sections[0]
     s0.different_first_page_header_footer = True
     
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("PRESIDENCY UNIVERSITY\n")
-    r.font.name = 'Times New Roman'
-    r.font.size = Pt(18)
-    r.font.bold = True
-    
-    r2 = p.add_run("Private University Estd. in Karnataka State by Act No. 41 of 2013\nItgalpura, Rajankunte, Yelahanka, Bengaluru – 560064\n\n")
-    r2.font.name = 'Times New Roman'
-    r2.font.size = Pt(11)
-    r2.font.italic = True
+    p_logo1 = doc.add_paragraph()
+    p_logo1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_logo1.paragraph_format.space_before = Pt(0)
+    p_logo1.paragraph_format.space_after = Pt(10)
+    r_logo1 = p_logo1.add_run()
+    r_logo1.add_picture('report_assets/presidency_header_official.png', width=Inches(5.5))
     
     p2 = doc.add_paragraph()
     p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p2.paragraph_format.space_before = Pt(36)
-    p2.paragraph_format.space_after = Pt(18)
+    p2.paragraph_format.space_before = Pt(24)
+    p2.paragraph_format.space_after = Pt(14)
     r3 = p2.add_run("TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION\n\n")
     r3.font.name = 'Times New Roman'
-    r3.font.size = Pt(18)
+    r3.font.size = Pt(16)
     r3.font.bold = True
     
     r4 = p2.add_run("URE PROJECT REPORT\n\n")
@@ -94,7 +89,7 @@ def build_front_matter_and_ch123(doc):
     
     p3 = doc.add_paragraph()
     p3.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p3.paragraph_format.space_before = Pt(24)
+    p3.paragraph_format.space_before = Pt(18)
     r5 = p3.add_run("Submitted by\n")
     r5.font.name = 'Times New Roman'
     r5.font.size = Pt(12)
@@ -113,7 +108,7 @@ def build_front_matter_and_ch123(doc):
     
     p4 = doc.add_paragraph()
     p4.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p4.paragraph_format.space_before = Pt(36)
+    p4.paragraph_format.space_before = Pt(24)
     r9 = p4.add_run("in partial fulfillment for the award of the degree of\nBACHELOR OF TECHNOLOGY\nIN\nCOMPUTER SCIENCE AND ENGINEERING\n(CYBER SECURITY)\n\nPRESIDENCY UNIVERSITY\nBENGALURU\nNOVEMBER 2026")
     r9.font.name = 'Times New Roman'
     r9.font.size = Pt(12)
@@ -128,19 +123,19 @@ def build_front_matter_and_ch123(doc):
     rh.add_page_number_to_section(s_front, is_roman=True, start_num=2)
 
     # Bonafide Certificate
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("PRESIDENCY UNIVERSITY\nPrivate University Estd. in Karnataka State by Act No. 41 of 2013\nItgalpura, Rajankunte, Yelahanka, Bengaluru – 560064\n\n")
-    r.font.name = 'Times New Roman'
-    r.font.size = Pt(11)
-    r.font.bold = True
+    p_logo2 = doc.add_paragraph()
+    p_logo2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_logo2.paragraph_format.space_before = Pt(0)
+    p_logo2.paragraph_format.space_after = Pt(10)
+    r_logo2 = p_logo2.add_run()
+    r_logo2.add_picture('report_assets/presidency_header_official.png', width=Inches(5.5))
     
     p_cert = doc.add_paragraph()
     p_cert.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_cert.paragraph_format.space_after = Pt(14)
     r_cert = p_cert.add_run("PRESIDENCY SCHOOL OF ARTIFICIAL INTELLIGENCE AND ADVANCED COMPUTING\nBONAFIDE CERTIFICATE\n")
     r_cert.font.name = 'Times New Roman'
-    r_cert.font.size = Pt(14)
+    r_cert.font.size = Pt(13)
     r_cert.font.bold = True
     
     p_body("Certified that this report 'TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION' is a bonafide work of CHAUHAN RAJ K (20241CIT0119), who have successfully carried out the URE project work and submitted the report for partial fulfilment of the requirements for the award of the degree of BACHELOR OF TECHNOLOGY in COMPUTER SCIENCE AND ENGINEERING (Cyber Security and Intelligent System), during 2026-27.", space_after=18)
@@ -185,12 +180,20 @@ def build_front_matter_and_ch123(doc):
             
     # Declaration Page
     doc.add_page_break()
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("PRESIDENCY UNIVERSITY\nItgalpura, Rajankunte, Yelahanka, Bengaluru – 560064\n\nPRESIDENCY SCHOOL OF ARTIFICIAL INTELLIGENCE AND ADVANCED COMPUTING\nDECLARATION\n")
-    r.font.name = 'Times New Roman'
-    r.font.size = Pt(13)
-    r.font.bold = True
+    p_logo3 = doc.add_paragraph()
+    p_logo3.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_logo3.paragraph_format.space_before = Pt(0)
+    p_logo3.paragraph_format.space_after = Pt(10)
+    r_logo3 = p_logo3.add_run()
+    r_logo3.add_picture('report_assets/presidency_header_official.png', width=Inches(5.5))
+    
+    p_dec_hd = doc.add_paragraph()
+    p_dec_hd.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_dec_hd.paragraph_format.space_after = Pt(14)
+    r_dec_hd = p_dec_hd.add_run("PRESIDENCY SCHOOL OF ARTIFICIAL INTELLIGENCE AND ADVANCED COMPUTING\nDECLARATION\n")
+    r_dec_hd.font.name = 'Times New Roman'
+    r_dec_hd.font.size = Pt(13)
+    r_dec_hd.font.bold = True
     
     p_body("I the student of final year B.Tech in COMPUTER SCIENCE AND ENGINEERING, CYBERSECURITY AND INTELLIGENT SYSTEM at Presidency University, Bengaluru, named CHAUHAN RAJ K, hereby declare that the project work titled 'TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION' has been independently carried out by us and submitted in partial fulfillment for the award of the degree of B.Tech in COMPUTER SCIENCE AND ENGINEERING (Cybersecurity and Intelligent System) during the academic year of 2026-27. Further, the matter embodied in the project has not been submitted previously by anybody for the award of any Degree or Diploma to any other institution.", space_after=24)
     
@@ -204,6 +207,13 @@ def build_front_matter_and_ch123(doc):
 
     # Acknowledgement Page
     doc.add_page_break()
+    p_logo4 = doc.add_paragraph()
+    p_logo4.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_logo4.paragraph_format.space_before = Pt(0)
+    p_logo4.paragraph_format.space_after = Pt(10)
+    r_logo4 = p_logo4.add_run()
+    r_logo4.add_picture('report_assets/presidency_header_official.png', width=Inches(5.5))
+    
     h_chapter("ACKNOWLEDGEMENT")
     p_body("For completing this URE project work, we have received the support and the guidance from many people whom I would like to mention with deep sense of gratitude and indebtedness. We extend our gratitude to our beloved Chancellor, Vice Chancellor, Pro-Vice Chancellor, and Registrar for their support and encouragement in completion of the project.")
     p_body("I would like to sincerely thank my guide Dr. Ranjitha, Assistant Professor, Department of CSI, PSAIAC, Presidency University, for his/her moral support, motivation, timely guidance and encouragement provided to us during the period of our project work. Her constructive critiques on spatial security, cryptographic vault boundaries, and geofence latency tuning proved vital in successfully completing this research.")
