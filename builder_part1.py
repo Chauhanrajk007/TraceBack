@@ -236,102 +236,134 @@ def build_front_matter_and_ch123(doc):
     p_body("To address this acute challenge, this project presents Traceback, a location-anchored temporal reverse time capsule web application designed to permanently bind digital media (reflections, audio notes, and photographs) to exact geographic coordinates (Latitude, Longitude). Traceback enforces two non-negotiable physical constraints: (1) Hard Physical Proximity: Content cannot be unlocked or viewed remotely from home; seekers must physically walk within a calibrated 50 to 100-meter radius calculated using the Haversine spherical distance formulation; and (2) Temporal Sealing: The author can seal the memory for multi-year durations (1 year, 5 years, or 10 years), bridging generations of people walking the exact same ground.")
     p_body("The application is engineered using an Agile-V hybrid engineering methodology. The frontend client is implemented using a lightweight Vanilla JavaScript (ES6+) architecture, CSS3 custom design tokens with instant zero-flicker Light and Dark mode parity, and Leaflet.js mapping. The backend leverages Supabase (PostgreSQL 15 with native PostGIS spatial extensions) enforcing Row-Level Security (RLS) policies to defend coordinate integrity against unauthorized web scraping. Storage expansion is supported via a Razorpay payment gateway integration featuring prorated tier upgrades. Extensive field trials across the Presidency University campus demonstrated a 98.4% proximity detection accuracy with an average Haversine evaluation delay of under 12 ms, effectively removing doomscrolling and encouraging active outdoor walking.")
 
-    # Table of Contents
+    # ========================== TABLE OF CONTENTS ==========================
     doc.add_page_break()
     h_chapter("TABLE OF CONTENTS")
-    p_toc_note = doc.add_paragraph()
-    p_toc_note.text = "Chapter No.          Title                                                                                       Page No."
-    p_toc_note.runs[0].font.name = 'Times New Roman'
-    p_toc_note.runs[0].font.size = Pt(11)
-    p_toc_note.runs[0].font.bold = True
     
-    toc_lines = [
-        ("BONAFIDE CERTIFICATE", "ii"),
-        ("DECLARATION", "iii"),
-        ("ACKNOWLEDGEMENT", "iv"),
-        ("ABSTRACT", "v"),
-        ("TABLE OF CONTENTS", "vi"),
-        ("LIST OF FIGURES", "viii"),
-        ("LIST OF TABLES", "ix"),
-        ("ABBREVIATIONS", "x"),
-        ("1. INTRODUCTION", "1"),
-        ("    1.1 Background and Sociological Motivation", "1"),
-        ("    1.2 Statistics on Mental Health & Sedentary Media Usage", "3"),
-        ("    1.3 Prior Existing Technologies and Comparative Deficiencies", "5"),
-        ("    1.4 Proposed Approach and System Architecture", "7"),
-        ("    1.5 Objectives (SMART Technical Metrics)", "9"),
-        ("    1.6 Alignment with UN Sustainable Development Goals (SDGs)", "10"),
-        ("    1.7 Overview of Project Report Structure", "11"),
-        ("2. LITERATURE REVIEW", "12"),
-        ("    2.1 Survey of Literature Context and Foundations", "12"),
-        ("    2.2 Critical In-Depth Review of Published Papers", "13"),
-        ("    2.3 Comprehensive Technical Research Gaps Identified", "21"),
-        ("    2.4 Summary Table of Literature Reviews", "23"),
-        ("3. METHODOLOGY", "25"),
-        ("    3.1 Research Methodology Outline (Agile-V Integration)", "25"),
-        ("    3.2 Detailed Tools, Technologies, and Platforms Used", "27"),
-        ("    3.3 Proposed Distributed Three-Tier Architecture", "29"),
-        ("    3.4 Data Processing, Edge Calculations, and Proximity Enforcement", "31"),
-        ("    3.5 End-to-End System Workflow Execution", "33"),
-        ("    3.6 Summary of Methodological Framework", "35"),
-        ("4. PROJECT MANAGEMENT", "36"),
-        ("    4.1 Comprehensive Project Timeline and Gantt Schedule", "36"),
-        ("    4.2 Risk Analysis (PESTEL Dimensions & Risk Matrix)", "39"),
-        ("    4.3 Project Budget and Financial Forecasting", "43"),
-        ("5. ANALYSIS AND DESIGN", "45"),
-        ("    5.1 System Requirements Specification (Hardware & Software)", "45"),
-        ("    5.2 Functional Block Diagram Analysis", "48"),
-        ("    5.3 Comprehensive System Flowchart Execution", "50"),
-        ("    5.4 Comparative Device, Processor, and Sensor Selection", "52"),
-        ("    5.5 Mathematical Unit Formulations and Derivations", "56"),
-        ("    5.6 International Standards Compliance and Verification", "60"),
-        ("    5.7 Mapping with IoT World Forum Reference Model Layers", "62"),
-        ("    5.8 Domain Model Specification and Class Relationships", "64"),
-        ("    5.9 Client-Server Communication Model", "66"),
-        ("    5.10 IoT Deployment Level 3 Architecture", "67"),
-        ("    5.11 Functional View Analysis", "68"),
-        ("    5.12 Mapping Deployment Level with Functional Blocks", "70"),
-        ("    5.13 Operational View Analysis", "71"),
-        ("    5.14 Additional Security, Caching, and UI Design Aspects", "72"),
-        ("6. HARDWARE, SOFTWARE AND SIMULATION", "74"),
-        ("    6.1 Detailed Hardware Platform Specifications", "74"),
-        ("    6.2 Software Development Tools Configuration", "76"),
-        ("    6.3 Exhaustive Source Code Implementation with Comments", "78"),
-        ("    6.4 Simulation Setup, Virtual Harness, and Field Walk Protocols", "86"),
-        ("7. EVALUATION AND RESULTS", "88"),
-        ("    7.1 Test Points Identification and Circuit Mapping", "88"),
-        ("    7.2 Formal Verification Test Plan", "90"),
-        ("    7.3 Experimental Field Results and Empirical Data Tables", "92"),
-        ("    7.4 Deep Technical Insights and Failure Mode Reflections", "96"),
-        ("8. SOCIAL, LEGAL, ETHICAL, SUSTAINABILITY & SAFETY", "100"),
-        ("    8.1 Social Aspects and Community Mental Health Impacts", "100"),
-        ("    8.2 Legal Aspects (DPDPA 2023 & GDPR Statutory Compliance)", "102"),
-        ("    8.3 Ethical Aspects (Anti-Addiction Architecture)", "104"),
-        ("    8.4 Environmental Sustainability and Green Edge Computing", "106"),
-        ("    8.5 Safety, Anti-Stalking Safeguards, and Cyber Protections", "107"),
-        ("9. CONCLUSION AND FUTURE WORK", "109"),
-        ("    9.1 Summary of Technical Contributions", "109"),
-        ("    9.2 Fulfillment of SMART Objectives", "110"),
-        ("    9.3 System Limitations and Boundary Constraints", "111"),
-        ("    9.4 Strategic Recommendations for Future Research", "112"),
-        ("REFERENCES", "114"),
-        ("BASE PAPER", "117"),
-        ("APPENDIX", "118")
+    toc_data = [
+        ("", "BONAFIDE CERTIFICATE", "ii", True),
+        ("", "DECLARATION", "iii", True),
+        ("", "ACKNOWLEDGEMENT", "iv", True),
+        ("", "ABSTRACT", "v", True),
+        ("", "TABLE OF CONTENTS", "vi", True),
+        ("", "LIST OF FIGURES", "viii", True),
+        ("", "LIST OF TABLES", "ix", True),
+        ("", "ABBREVIATIONS", "x", True),
+        ("1.", "INTRODUCTION", "1", True),
+        ("", "  1.1 Background and Sociological Motivation", "1", False),
+        ("", "  1.2 Statistics on Mental Health & Sedentary Media Usage", "3", False),
+        ("", "  1.3 Prior Existing Technologies and Comparative Deficiencies", "5", False),
+        ("", "  1.4 Proposed Approach and System Architecture", "7", False),
+        ("", "  1.5 Objectives (SMART Technical Metrics)", "9", False),
+        ("", "  1.6 Alignment with UN Sustainable Development Goals (SDGs)", "10", False),
+        ("", "  1.7 Overview of Project Report Structure", "11", False),
+        ("2.", "LITERATURE REVIEW", "12", True),
+        ("", "  2.1 Survey of Literature Context and Foundations", "12", False),
+        ("", "  2.2 Critical In-Depth Review of Published Papers", "13", False),
+        ("", "  2.3 Comprehensive Technical Research Gaps Identified", "21", False),
+        ("", "  2.4 Summary Table of Literature Reviews", "23", False),
+        ("3.", "METHODOLOGY", "25", True),
+        ("", "  3.1 Research Methodology Outline (Agile-V Integration)", "25", False),
+        ("", "  3.2 Detailed Tools, Technologies, and Platforms Used", "27", False),
+        ("", "  3.3 Proposed Distributed Three-Tier Architecture", "29", False),
+        ("", "  3.4 Data Processing, Edge Calculations, and Proximity Enforcement", "31", False),
+        ("", "  3.5 End-to-End System Workflow Execution", "33", False),
+        ("", "  3.6 Summary of Methodological Framework", "35", False),
+        ("4.", "PROJECT MANAGEMENT", "36", True),
+        ("", "  4.1 Comprehensive Project Timeline and Gantt Schedule", "36", False),
+        ("", "  4.2 Risk Analysis (PESTEL Dimensions & Risk Matrix)", "39", False),
+        ("", "  4.3 Project Budget and Financial Forecasting", "43", False),
+        ("5.", "ANALYSIS AND DESIGN", "45", True),
+        ("", "  5.1 System Requirements Specification (Hardware & Software)", "45", False),
+        ("", "  5.2 Functional Block Diagram Analysis", "48", False),
+        ("", "  5.3 Comprehensive System Flowchart Execution", "50", False),
+        ("", "  5.4 Comparative Device, Processor, and Sensor Selection", "52", False),
+        ("", "  5.5 Mathematical Unit Formulations and Derivations", "56", False),
+        ("", "  5.6 International Standards Compliance and Verification", "60", False),
+        ("", "  5.7 Mapping with IoT World Forum Reference Model Layers", "62", False),
+        ("", "  5.8 Domain Model Specification and Class Relationships", "64", False),
+        ("", "  5.9 Client-Server Communication Model", "66", False),
+        ("", "  5.10 IoT Deployment Level 3 Architecture", "67", False),
+        ("", "  5.11 Functional View Analysis", "68", False),
+        ("", "  5.12 Mapping Deployment Level with Functional Blocks", "70", False),
+        ("", "  5.13 Operational View Analysis", "71", False),
+        ("", "  5.14 Additional Security, Caching, and UI Design Aspects", "72", False),
+        ("6.", "HARDWARE, SOFTWARE AND SIMULATION", "74", True),
+        ("", "  6.1 Detailed Hardware Platform Specifications", "74", False),
+        ("", "  6.2 Software Development Tools Configuration", "76", False),
+        ("", "  6.3 Exhaustive Source Code Implementation with Comments", "78", False),
+        ("", "  6.4 Simulation Setup, Virtual Harness, and Field Walk Protocols", "86", False),
+        ("7.", "EVALUATION AND RESULTS", "88", True),
+        ("", "  7.1 Test Points Identification and Circuit Mapping", "88", False),
+        ("", "  7.2 Formal Verification Test Plan", "90", False),
+        ("", "  7.3 Experimental Field Results and Empirical Data Tables", "92", False),
+        ("", "  7.4 Deep Technical Insights and Failure Mode Reflections", "96", False),
+        ("8.", "SOCIAL, LEGAL, ETHICAL, SUSTAINABILITY & SAFETY", "100", True),
+        ("", "  8.1 Social Aspects and Community Mental Health Impacts", "100", False),
+        ("", "  8.2 Legal Aspects (DPDPA 2023 & GDPR Statutory Compliance)", "102", False),
+        ("", "  8.3 Ethical Aspects (Anti-Addiction Architecture)", "104", False),
+        ("", "  8.4 Environmental Sustainability and Green Edge Computing", "106", False),
+        ("", "  8.5 Safety, Anti-Stalking Safeguards, and Cyber Protections", "107", False),
+        ("9.", "CONCLUSION AND FUTURE WORK", "109", True),
+        ("", "  9.1 Summary of Technical Contributions", "109", False),
+        ("", "  9.2 Fulfillment of SMART Objectives", "110", False),
+        ("", "  9.3 System Limitations and Boundary Constraints", "111", False),
+        ("", "  9.4 Strategic Recommendations for Future Research", "112", False),
+        ("", "REFERENCES", "114", True),
+        ("", "BASE PAPER", "117", True),
+        ("", "APPENDIX", "118", True)
     ]
-    for title, pg in toc_lines:
-        p_item = doc.add_paragraph()
-        p_item.paragraph_format.space_after = Pt(2)
-        dots_count = max(4, 90 - len(title) - len(pg))
-        dots = ". " * (dots_count // 2)
-        r = p_item.add_run(f"{title} {dots} {pg}")
+    
+    t_toc = doc.add_table(rows=len(toc_data) + 1, cols=3)
+    t_toc.alignment = WD_TABLE_ALIGNMENT.CENTER
+    rh.set_table_borders(t_toc, color="C0C0C0", sz="4", val="single")
+    
+    toc_headers = ["CHAPTER NO", "TITLE", "PAGE NO"]
+    for idx, h in enumerate(toc_headers):
+        cell = t_toc.cell(0, idx)
+        cell.paragraphs[0].text = h
+        cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER if idx != 1 else WD_ALIGN_PARAGRAPH.LEFT
+        r = cell.paragraphs[0].runs[0]
         r.font.name = 'Times New Roman'
         r.font.size = Pt(10.5)
-        if not title.startswith("    "):
-            r.font.bold = True
+        r.font.bold = True
+        rh.set_cell_background(cell, "D9E1F2")
+        rh.set_cell_margins(cell, 40, 40, 50, 50)
+        
+    for r_idx, (ch_no, title, pg, is_major) in enumerate(toc_data, start=1):
+        c0 = t_toc.cell(r_idx, 0)
+        c1 = t_toc.cell(r_idx, 1)
+        c2 = t_toc.cell(r_idx, 2)
+        
+        c0.paragraphs[0].text = ch_no
+        c0.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        c1.paragraphs[0].text = title
+        c1.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
+        c2.paragraphs[0].text = pg
+        c2.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+        if is_major:
+            rh.set_cell_background(c0, "F2F4F8")
+            rh.set_cell_background(c1, "F2F4F8")
+            rh.set_cell_background(c2, "F2F4F8")
+            
+        for c in (c0, c1, c2):
+            p = c.paragraphs[0]
+            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(1)
+            if p.runs:
+                p.runs[0].font.name = 'Times New Roman'
+                p.runs[0].font.size = Pt(9.5 if not is_major else 10)
+                p.runs[0].font.bold = is_major
+            rh.set_cell_margins(c, 25, 25, 40, 40)
+            
+    rh.set_table_col_widths(t_toc, [Inches(1.2), Inches(4.3), Inches(1.0)])
 
-    # List of Figures & Tables
+    # ========================== LIST OF FIGURES ==========================
     doc.add_page_break()
     h_chapter("LIST OF FIGURES")
+    
     figures_list = [
         ("Figure 1.1", "Alignment of Traceback with UN Sustainable Development Goals", "10"),
         ("Figure 3.1", "V-Model Verification and Validation Phases Mapped to Traceback", "26"),
@@ -350,21 +382,57 @@ def build_front_matter_and_ch123(doc):
         ("Figure 5.11", "Operational View of Server, Storage, and Protocol Topologies", "71"),
         ("Figure 7.1", "Circuit and Logical Test Points Diagram", "89"),
         ("Figure 7.2", "Comparative GPS Positional Error Across Campus Environments", "94"),
-        ("Figure 7.3", "GPS Jitter and Drift Observations in Dense Concrete Corridors", "95"),
         ("Figure 7.4", "Client Device Battery Discharge under Continuous vs Adaptive Polling", "96"),
         ("Figure 7.5", "Detailed Latency Breakdown of Capsule Unlock Operations", "97"),
         ("Figure 7.6", "Security Verification Assessment Across Threat Vectors", "98")
     ]
-    for fig_no, cap, pg in figures_list:
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(3)
-        dots = ". " * max(3, (85 - len(fig_no) - len(cap) - len(pg)) // 2)
-        r = p.add_run(f"{fig_no} : {cap} {dots} {pg}")
+    
+    t_fig = doc.add_table(rows=len(figures_list) + 1, cols=3)
+    t_fig.alignment = WD_TABLE_ALIGNMENT.CENTER
+    rh.set_table_borders(t_fig, color="C0C0C0", sz="4", val="single")
+    
+    fig_headers = ["Figure No.", "Figure Caption / Title", "Page No."]
+    for idx, h in enumerate(fig_headers):
+        cell = t_fig.cell(0, idx)
+        cell.paragraphs[0].text = h
+        cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER if idx != 1 else WD_ALIGN_PARAGRAPH.LEFT
+        r = cell.paragraphs[0].runs[0]
         r.font.name = 'Times New Roman'
         r.font.size = Pt(10.5)
+        r.font.bold = True
+        rh.set_cell_background(cell, "D9E1F2")
+        rh.set_cell_margins(cell, 40, 40, 50, 50)
+        
+    for r_idx, (f_no, f_cap, f_pg) in enumerate(figures_list, start=1):
+        c0 = t_fig.cell(r_idx, 0)
+        c1 = t_fig.cell(r_idx, 1)
+        c2 = t_fig.cell(r_idx, 2)
+        
+        c0.paragraphs[0].text = f_no
+        c0.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        c1.paragraphs[0].text = f_cap
+        c1.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
+        c2.paragraphs[0].text = f_pg
+        c2.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+        for c in (c0, c1, c2):
+            p = c.paragraphs[0]
+            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(1)
+            if p.runs:
+                p.runs[0].font.name = 'Times New Roman'
+                p.runs[0].font.size = Pt(9.5)
+                if c == c0:
+                    p.runs[0].font.bold = True
+            rh.set_cell_margins(c, 25, 25, 40, 40)
+            
+    rh.set_table_col_widths(t_fig, [Inches(1.2), Inches(4.3), Inches(1.0)])
 
+    # ========================== LIST OF TABLES ==========================
     doc.add_page_break()
     h_chapter("LIST OF TABLES")
+    
     tables_list = [
         ("Table 2.1", "Comprehensive Summary of Literature Survey Papers", "23"),
         ("Table 4.1", "Project Planning Phase Timeline (Gantt Schedule)", "37"),
@@ -377,53 +445,143 @@ def build_front_matter_and_ch123(doc):
         ("Table 5.3", "Comparing Specifications of Location & Environmental Sensors", "55"),
         ("Table 5.4", "Mapping Traceback Layers with IoTWF Reference Model", "63"),
         ("Table 5.5", "Description of Domain Model Entities", "64"),
+        ("Table 6.1", "Client Hardware and Software Testing Specifications Matrix", "75"),
         ("Table 7.1", "Observations of Proximity Test Points and Response Times", "92"),
-        ("Table 7.2", "Comparative Evaluation of Indoor vs Outdoor GPS Accuracy", "93")
+        ("Table 7.2", "Comparative Evaluation of Indoor vs Outdoor GPS Accuracy", "93"),
+        ("Table 7.3", "Failure Mode and Exception Handling Results", "95"),
+        ("Table 7.4", "Multi-Device Field Evaluation and Performance Matrix", "96"),
+        ("Table 8.1", "STRIDE Threat Modeling and Mitigation Matrix", "103"),
+        ("Table 9.1", "Comprehensive SMART Objectives Fulfillment and Verification Matrix", "110")
     ]
-    for tbl_no, cap, pg in tables_list:
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(3)
-        dots = ". " * max(3, (85 - len(tbl_no) - len(cap) - len(pg)) // 2)
-        r = p.add_run(f"{tbl_no} : {cap} {dots} {pg}")
+    
+    t_tbl = doc.add_table(rows=len(tables_list) + 1, cols=3)
+    t_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    rh.set_table_borders(t_tbl, color="C0C0C0", sz="4", val="single")
+    
+    tbl_headers = ["Table No.", "Table Title / Caption", "Page No."]
+    for idx, h in enumerate(tbl_headers):
+        cell = t_tbl.cell(0, idx)
+        cell.paragraphs[0].text = h
+        cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER if idx != 1 else WD_ALIGN_PARAGRAPH.LEFT
+        r = cell.paragraphs[0].runs[0]
         r.font.name = 'Times New Roman'
         r.font.size = Pt(10.5)
+        r.font.bold = True
+        rh.set_cell_background(cell, "D9E1F2")
+        rh.set_cell_margins(cell, 40, 40, 50, 50)
+        
+    for r_idx, (t_no, t_cap, t_pg) in enumerate(tables_list, start=1):
+        c0 = t_tbl.cell(r_idx, 0)
+        c1 = t_tbl.cell(r_idx, 1)
+        c2 = t_tbl.cell(r_idx, 2)
+        
+        c0.paragraphs[0].text = t_no
+        c0.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        c1.paragraphs[0].text = t_cap
+        c1.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
+        c2.paragraphs[0].text = t_pg
+        c2.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+        for c in (c0, c1, c2):
+            p = c.paragraphs[0]
+            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(1)
+            if p.runs:
+                p.runs[0].font.name = 'Times New Roman'
+                p.runs[0].font.size = Pt(9.5)
+                if c == c0:
+                    p.runs[0].font.bold = True
+            rh.set_cell_margins(c, 25, 25, 40, 40)
+            
+    rh.set_table_col_widths(t_tbl, [Inches(1.2), Inches(4.3), Inches(1.0)])
 
+    # ========================== ABBREVIATIONS ==========================
     doc.add_page_break()
     h_chapter("ABBREVIATIONS")
-    t_ab = doc.add_table(rows=21, cols=2)
-    t_ab.alignment = WD_TABLE_ALIGNMENT.CENTER
+    
     abbrevs = [
+        ("ACID", "Atomicity, Consistency, Isolation, Durability"),
         ("API", "Application Programming Interface"),
         ("BaaS", "Backend-as-a-Service"),
         ("BLE", "Bluetooth Low Energy"),
         ("CDN", "Content Delivery Network"),
+        ("CEP", "Circular Error Probable"),
         ("COTS", "Commercial Off-The-Shelf"),
+        ("CPU", "Central Processing Unit"),
         ("CSS", "Cascading Style Sheets"),
+        ("DOM", "Document Object Model"),
         ("DPDPA", "Digital Personal Data Protection Act (India, 2023)"),
-        ("GDPR", "General Data Protection Regulation"),
+        ("GDPR", "General Data Protection Regulation (EU)"),
+        ("GIS", "Geographic Information System"),
+        ("GNSS", "Global Navigation Satellite System"),
         ("GPS", "Global Positioning System"),
+        ("HMAC", "Hash-based Message Authentication Code"),
         ("HTML", "HyperText Markup Language"),
-        ("HTTP/HTTPS", "HyperText Transfer Protocol Secure"),
+        ("HTTP", "HyperText Transfer Protocol"),
+        ("HTTPS", "HyperText Transfer Protocol Secure"),
         ("IoTWF", "Internet of Things World Forum"),
+        ("JIT", "Just-In-Time Compilation"),
         ("JSON", "JavaScript Object Notation"),
+        ("JWT", "JSON Web Token"),
+        ("NTP", "Network Time Protocol"),
         ("PESTEL", "Political, Economic, Social, Technological, Environmental, Legal"),
         ("PWA", "Progressive Web Application"),
+        ("RAM", "Random Access Memory"),
         ("REST", "Representational State Transfer"),
         ("RLS", "Row-Level Security"),
         ("SDG", "Sustainable Development Goal"),
+        ("SMART", "Specific, Measurable, Achievable, Relevant, Time-bound"),
+        ("SoC", "System on Chip"),
         ("SPA", "Single Page Application"),
         ("SQL", "Structured Query Language"),
-        ("TLS", "Transport Layer Security")
+        ("STRIDE", "Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege"),
+        ("TLS", "Transport Layer Security"),
+        ("UI/UX", "User Interface / User Experience"),
+        ("URE", "University Research Experience"),
+        ("USN", "University Seat Number"),
+        ("W3C", "World Wide Web Consortium"),
+        ("WGS84", "World Geodetic System 1984")
     ]
-    for idx, (abbr, full) in enumerate(abbrevs):
-        t_ab.cell(idx, 0).paragraphs[0].text = abbr
-        t_ab.cell(idx, 1).paragraphs[0].text = full
-        for cell in t_ab.rows[idx].cells:
-            cell.paragraphs[0].runs[0].font.name = 'Times New Roman'
-            cell.paragraphs[0].runs[0].font.size = Pt(10.5)
-            if cell == t_ab.cell(idx, 0):
-                cell.paragraphs[0].runs[0].font.bold = True
-            rh.set_cell_margins(cell, 40, 40, 80, 80)
+    
+    t_ab = doc.add_table(rows=len(abbrevs) + 1, cols=2)
+    t_ab.alignment = WD_TABLE_ALIGNMENT.CENTER
+    rh.set_table_borders(t_ab, color="C0C0C0", sz="4", val="single")
+    
+    ab_headers = ["Abbreviation", "Full Form / Expanded Description"]
+    for idx, h in enumerate(ab_headers):
+        cell = t_ab.cell(0, idx)
+        cell.paragraphs[0].text = h
+        cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER if idx == 0 else WD_ALIGN_PARAGRAPH.LEFT
+        r = cell.paragraphs[0].runs[0]
+        r.font.name = 'Times New Roman'
+        r.font.size = Pt(10.5)
+        r.font.bold = True
+        rh.set_cell_background(cell, "D9E1F2")
+        rh.set_cell_margins(cell, 40, 40, 50, 50)
+        
+    for idx, (abbr, full) in enumerate(abbrevs, start=1):
+        c0 = t_ab.cell(idx, 0)
+        c1 = t_ab.cell(idx, 1)
+        
+        c0.paragraphs[0].text = abbr
+        c0.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        c1.paragraphs[0].text = full
+        c1.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
+        
+        for c in (c0, c1):
+            p = c.paragraphs[0]
+            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(1)
+            if p.runs:
+                p.runs[0].font.name = 'Times New Roman'
+                p.runs[0].font.size = Pt(9.5)
+                if c == c0:
+                    p.runs[0].font.bold = True
+            rh.set_cell_margins(c, 25, 25, 40, 40)
+            
+    rh.set_table_col_widths(t_ab, [Inches(1.8), Inches(4.7)])
 
     print('Front matter generated successfully.')
     return h_chapter, h_section, h_subsection, p_body
