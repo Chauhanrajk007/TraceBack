@@ -1,4 +1,4 @@
-# builder_part1.py - Handles Front Matter, Chapter 1, Chapter 2, and Chapter 3
+# builder_part1.py - Updated with USN 20241CIT0119
 import docx
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -7,14 +7,12 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 import report_helpers as rh
 
 def build_front_matter_and_ch123(doc):
-    # Base Document Setup
     for s in doc.sections:
         s.top_margin = Inches(1.0)
         s.bottom_margin = Inches(1.0)
         s.left_margin = Inches(1.25)
         s.right_margin = Inches(1.0)
 
-    # Helper styling functions
     def p_body(text, space_after=6, bold=False, italic=False):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -100,7 +98,7 @@ def build_front_matter_and_ch123(doc):
     r5 = p3.add_run("Submitted by\n")
     r5.font.name = 'Times New Roman'
     r5.font.size = Pt(12)
-    r6 = p3.add_run("CHAUHAN RAJ K - 20231CSE0072\n\n")
+    r6 = p3.add_run("CHAUHAN RAJ K - 20241CIT0119\n\n")
     r6.font.name = 'Times New Roman'
     r6.font.size = Pt(14)
     r6.font.bold = True
@@ -121,7 +119,7 @@ def build_front_matter_and_ch123(doc):
     r9.font.size = Pt(12)
     r9.font.bold = True
 
-    # ========================== SECTION 2: FRONT MATTER (ROMAN NUMERALS) ==========================
+    # ========================== SECTION 2: FRONT MATTER ==========================
     s_front = doc.add_section(WD_SECTION_START.NEW_PAGE)
     s_front.top_margin = Inches(1.0)
     s_front.bottom_margin = Inches(1.0)
@@ -145,9 +143,8 @@ def build_front_matter_and_ch123(doc):
     r_cert.font.size = Pt(14)
     r_cert.font.bold = True
     
-    p_body("Certified that this report 'TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION' is a bonafide work of CHAUHAN RAJ K (20231CSE0072), who have successfully carried out the URE project work and submitted the report for partial fulfilment of the requirements for the award of the degree of BACHELOR OF TECHNOLOGY in COMPUTER SCIENCE AND ENGINEERING (Cyber Security and Intelligent System), during 2026-27.", space_after=18)
+    p_body("Certified that this report 'TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION' is a bonafide work of CHAUHAN RAJ K (20241CIT0119), who have successfully carried out the URE project work and submitted the report for partial fulfilment of the requirements for the award of the degree of BACHELOR OF TECHNOLOGY in COMPUTER SCIENCE AND ENGINEERING (Cyber Security and Intelligent System), during 2026-27.", space_after=18)
     
-    # Signatures Table
     table = doc.add_table(rows=2, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     c00 = table.cell(0, 0)
@@ -199,7 +196,7 @@ def build_front_matter_and_ch123(doc):
     
     p_dec = doc.add_paragraph()
     p_dec.paragraph_format.space_before = Pt(36)
-    p_dec.text = "Student Name: CHAUHAN RAJ K                USN: 20231CSE0072                Signature: __________________\n\nPLACE: BENGALURU\nDATE: 25th November 2026"
+    p_dec.text = "Student Name: CHAUHAN RAJ K                USN: 20241CIT0119                Signature: __________________\n\nPLACE: BENGALURU\nDATE: 25th November 2026"
     for r in p_dec.runs:
         r.font.name = 'Times New Roman'
         r.font.size = Pt(11)
@@ -217,7 +214,7 @@ def build_front_matter_and_ch123(doc):
     p_ack_end = doc.add_paragraph()
     p_ack_end.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p_ack_end.paragraph_format.space_before = Pt(18)
-    r_end = p_ack_end.add_run("CHAUHAN RAJ K\n(USN: 20231CSE0072)")
+    r_end = p_ack_end.add_run("CHAUHAN RAJ K\n(USN: 20241CIT0119)")
     r_end.font.name = 'Times New Roman'
     r_end.font.size = Pt(11.5)
     r_end.font.bold = True
@@ -248,68 +245,68 @@ def build_front_matter_and_ch123(doc):
         ("LIST OF TABLES", "ix"),
         ("ABBREVIATIONS", "x"),
         ("1. INTRODUCTION", "1"),
-        ("    1.1 Background", "1"),
-        ("    1.2 Statistics", "3"),
-        ("    1.3 Prior Existing Technologies", "4"),
-        ("    1.4 Proposed Approach", "6"),
-        ("    1.5 Objectives", "8"),
-        ("    1.6 Alignment with UN Sustainable Development Goals (SDGs)", "9"),
-        ("    1.7 Overview of Project Report", "10"),
-        ("2. LITERATURE REVIEW", "11"),
-        ("    2.1 Survey of Literature Context", "11"),
-        ("    2.2 Critical Review of Published Papers", "12"),
-        ("    2.3 Research Gaps Identified", "18"),
-        ("    2.4 Summary Table of Literature Reviews", "19"),
-        ("3. METHODOLOGY", "21"),
-        ("    3.1 Research Methodology Outline", "21"),
-        ("    3.2 Tools, Technologies, and Platforms Used", "23"),
-        ("    3.3 Proposed Architecture", "25"),
-        ("    3.4 Data Processing and Proximity Enforcement", "26"),
-        ("    3.5 System Workflow", "27"),
-        ("    3.6 Summary", "28"),
-        ("4. PROJECT MANAGEMENT", "29"),
-        ("    4.1 Project Timeline and Gantt Chart", "29"),
-        ("    4.2 Risk Analysis (PESTEL & Risk Matrix)", "32"),
-        ("    4.3 Project Budget", "35"),
-        ("5. ANALYSIS AND DESIGN", "37"),
-        ("    5.1 System Requirements Specification", "37"),
-        ("    5.2 Functional Block Diagram", "40"),
-        ("    5.3 System Flowchart", "41"),
-        ("    5.4 Choosing Devices, Processors, and Sensors", "42"),
-        ("    5.5 Designing Units & Mathematical Formulations", "45"),
-        ("    5.6 Standards Compliance", "48"),
-        ("    5.7 Mapping with IoT World Forum Reference Model Layers", "49"),
-        ("    5.8 Domain Model Specification", "51"),
-        ("    5.9 Communication Model", "53"),
-        ("    5.10 IoT Deployment Level", "54"),
-        ("    5.11 Functional View", "55"),
-        ("    5.12 Mapping Deployment Level with Functional Blocks", "56"),
-        ("    5.13 Operational View", "57"),
-        ("    5.14 Other Design Aspects", "58"),
-        ("6. HARDWARE, SOFTWARE AND SIMULATION", "59"),
-        ("    6.1 Hardware Specifications", "59"),
-        ("    6.2 Software Development Tools", "60"),
-        ("    6.3 Software Code with Detailed Comments", "62"),
-        ("    6.4 Simulation Setup and Testing Harness", "68"),
-        ("7. EVALUATION AND RESULTS", "70"),
-        ("    7.1 Test Points Identification", "70"),
-        ("    7.2 Test Plan", "72"),
-        ("    7.3 Test Results and Observations", "74"),
-        ("    7.4 Insights and Performance Reflections", "77"),
-        ("8. SOCIAL, LEGAL, ETHICAL, SUSTAINABILITY & SAFETY", "80"),
-        ("    8.1 Social Aspects", "80"),
-        ("    8.2 Legal Aspects (DPDPA 2023 & GDPR Compliance)", "82"),
-        ("    8.3 Ethical Aspects (Anti-Addiction Architecture)", "83"),
-        ("    8.4 Sustainability Aspects", "85"),
-        ("    8.5 Safety and Cybersecurity Protections", "86"),
-        ("9. CONCLUSION AND FUTURE WORK", "88"),
-        ("    9.1 Summary of Contributions", "88"),
-        ("    9.2 Fulfillment of Objectives", "89"),
-        ("    9.3 Limitations", "90"),
-        ("    9.4 Recommendations for Future Work", "91"),
-        ("REFERENCES", "93"),
-        ("BASE PAPER", "96"),
-        ("APPENDIX", "97")
+        ("    1.1 Background and Sociological Motivation", "1"),
+        ("    1.2 Statistics on Mental Health & Sedentary Media Usage", "3"),
+        ("    1.3 Prior Existing Technologies and Comparative Deficiencies", "5"),
+        ("    1.4 Proposed Approach and System Architecture", "7"),
+        ("    1.5 Objectives (SMART Technical Metrics)", "9"),
+        ("    1.6 Alignment with UN Sustainable Development Goals (SDGs)", "10"),
+        ("    1.7 Overview of Project Report Structure", "11"),
+        ("2. LITERATURE REVIEW", "12"),
+        ("    2.1 Survey of Literature Context and Foundations", "12"),
+        ("    2.2 Critical In-Depth Review of Published Papers", "13"),
+        ("    2.3 Comprehensive Technical Research Gaps Identified", "21"),
+        ("    2.4 Summary Table of Literature Reviews", "23"),
+        ("3. METHODOLOGY", "25"),
+        ("    3.1 Research Methodology Outline (Agile-V Integration)", "25"),
+        ("    3.2 Detailed Tools, Technologies, and Platforms Used", "27"),
+        ("    3.3 Proposed Distributed Three-Tier Architecture", "29"),
+        ("    3.4 Data Processing, Edge Calculations, and Proximity Enforcement", "31"),
+        ("    3.5 End-to-End System Workflow Execution", "33"),
+        ("    3.6 Summary of Methodological Framework", "35"),
+        ("4. PROJECT MANAGEMENT", "36"),
+        ("    4.1 Comprehensive Project Timeline and Gantt Schedule", "36"),
+        ("    4.2 Risk Analysis (PESTEL Dimensions & Risk Matrix)", "39"),
+        ("    4.3 Project Budget and Financial Forecasting", "43"),
+        ("5. ANALYSIS AND DESIGN", "45"),
+        ("    5.1 System Requirements Specification (Hardware & Software)", "45"),
+        ("    5.2 Functional Block Diagram Analysis", "48"),
+        ("    5.3 Comprehensive System Flowchart Execution", "50"),
+        ("    5.4 Comparative Device, Processor, and Sensor Selection", "52"),
+        ("    5.5 Mathematical Unit Formulations and Derivations", "56"),
+        ("    5.6 International Standards Compliance and Verification", "60"),
+        ("    5.7 Mapping with IoT World Forum Reference Model Layers", "62"),
+        ("    5.8 Domain Model Specification and Class Relationships", "64"),
+        ("    5.9 Client-Server Communication Model", "66"),
+        ("    5.10 IoT Deployment Level 3 Architecture", "67"),
+        ("    5.11 Functional View Analysis", "68"),
+        ("    5.12 Mapping Deployment Level with Functional Blocks", "70"),
+        ("    5.13 Operational View Analysis", "71"),
+        ("    5.14 Additional Security, Caching, and UI Design Aspects", "72"),
+        ("6. HARDWARE, SOFTWARE AND SIMULATION", "74"),
+        ("    6.1 Detailed Hardware Platform Specifications", "74"),
+        ("    6.2 Software Development Tools Configuration", "76"),
+        ("    6.3 Exhaustive Source Code Implementation with Comments", "78"),
+        ("    6.4 Simulation Setup, Virtual Harness, and Field Walk Protocols", "86"),
+        ("7. EVALUATION AND RESULTS", "88"),
+        ("    7.1 Test Points Identification and Circuit Mapping", "88"),
+        ("    7.2 Formal Verification Test Plan", "90"),
+        ("    7.3 Experimental Field Results and Empirical Data Tables", "92"),
+        ("    7.4 Deep Technical Insights and Failure Mode Reflections", "96"),
+        ("8. SOCIAL, LEGAL, ETHICAL, SUSTAINABILITY & SAFETY", "100"),
+        ("    8.1 Social Aspects and Community Mental Health Impacts", "100"),
+        ("    8.2 Legal Aspects (DPDPA 2023 & GDPR Statutory Compliance)", "102"),
+        ("    8.3 Ethical Aspects (Anti-Addiction Architecture)", "104"),
+        ("    8.4 Environmental Sustainability and Green Edge Computing", "106"),
+        ("    8.5 Safety, Anti-Stalking Safeguards, and Cyber Protections", "107"),
+        ("9. CONCLUSION AND FUTURE WORK", "109"),
+        ("    9.1 Summary of Technical Contributions", "109"),
+        ("    9.2 Fulfillment of SMART Objectives", "110"),
+        ("    9.3 System Limitations and Boundary Constraints", "111"),
+        ("    9.4 Strategic Recommendations for Future Research", "112"),
+        ("REFERENCES", "114"),
+        ("BASE PAPER", "117"),
+        ("APPENDIX", "118")
     ]
     for title, pg in toc_lines:
         p_item = doc.add_paragraph()
@@ -326,25 +323,27 @@ def build_front_matter_and_ch123(doc):
     doc.add_page_break()
     h_chapter("LIST OF FIGURES")
     figures_list = [
-        ("Figure 1.1", "Alignment of Traceback with UN Sustainable Development Goals", "9"),
-        ("Figure 3.1", "V-Model Verification and Validation Phases Mapped to Traceback", "22"),
-        ("Figure 3.2", "Three-Tier System Architecture of Traceback Network", "25"),
-        ("Figure 3.3", "System Workflow for Geofence Proximity and Temporal Checking", "28"),
-        ("Figure 5.1", "Functional Block Diagram of Traceback Core Engine", "40"),
-        ("Figure 5.2", "Detailed Flowchart for Seeker Proximity Discovery", "41"),
-        ("Figure 5.3", "Interfacing Block Diagram for Location Sensing Unit", "45"),
-        ("Figure 5.4", "Mathematical Computation Diagram for Spherical Distance", "46"),
-        ("Figure 5.5", "The IoT World Forum 7-Layer Reference Model Mapping", "49"),
-        ("Figure 5.6", "Domain Model Specification Diagram", "52"),
-        ("Figure 5.7", "Request-Response and Push Communication Model", "53"),
-        ("Figure 5.8", "IoT Deployment Level 3 Architecture Diagram", "54"),
-        ("Figure 5.9", "Functional View of System Modules", "55"),
-        ("Figure 5.10", "Mapping IoT Deployment Level with Functional Blocks", "56"),
-        ("Figure 5.11", "Operational View of Server, Storage, and Protocol Topologies", "57"),
-        ("Figure 7.1", "Circuit and Logical Test Points Diagram", "71"),
-        ("Figure 7.2", "Comparative GPS Positional Error Across Campus Environments", "75"),
-        ("Figure 7.3", "GPS Jitter and Drift Observations in Dense Concrete Corridors", "76"),
-        ("Figure 7.4", "Client Device Battery Discharge under Continuous vs Adaptive Polling", "77")
+        ("Figure 1.1", "Alignment of Traceback with UN Sustainable Development Goals", "10"),
+        ("Figure 3.1", "V-Model Verification and Validation Phases Mapped to Traceback", "26"),
+        ("Figure 3.2", "Three-Tier System Architecture of Traceback Network", "29"),
+        ("Figure 3.3", "System Workflow for Geofence Proximity and Temporal Checking", "33"),
+        ("Figure 5.1", "Functional Block Diagram of Traceback Core Engine", "48"),
+        ("Figure 5.2", "Detailed Flowchart for Seeker Proximity Discovery", "50"),
+        ("Figure 5.3", "Interfacing Block Diagram for Location Sensing Unit", "56"),
+        ("Figure 5.4", "Mathematical Computation Diagram for Spherical Distance", "57"),
+        ("Figure 5.5", "The IoT World Forum 7-Layer Reference Model Mapping", "62"),
+        ("Figure 5.6", "Domain Model Specification Diagram", "65"),
+        ("Figure 5.7", "Request-Response and Push Communication Model", "66"),
+        ("Figure 5.8", "IoT Deployment Level 3 Architecture Diagram", "67"),
+        ("Figure 5.9", "Functional View of System Modules", "69"),
+        ("Figure 5.10", "Mapping IoT Deployment Level with Functional Blocks", "70"),
+        ("Figure 5.11", "Operational View of Server, Storage, and Protocol Topologies", "71"),
+        ("Figure 7.1", "Circuit and Logical Test Points Diagram", "89"),
+        ("Figure 7.2", "Comparative GPS Positional Error Across Campus Environments", "94"),
+        ("Figure 7.3", "GPS Jitter and Drift Observations in Dense Concrete Corridors", "95"),
+        ("Figure 7.4", "Client Device Battery Discharge under Continuous vs Adaptive Polling", "96"),
+        ("Figure 7.5", "Detailed Latency Breakdown of Capsule Unlock Operations", "97"),
+        ("Figure 7.6", "Security Verification Assessment Across Threat Vectors", "98")
     ]
     for fig_no, cap, pg in figures_list:
         p = doc.add_paragraph()
@@ -357,19 +356,19 @@ def build_front_matter_and_ch123(doc):
     doc.add_page_break()
     h_chapter("LIST OF TABLES")
     tables_list = [
-        ("Table 2.1", "Comprehensive Summary of Literature Survey Papers", "19"),
-        ("Table 4.1", "Project Planning Phase Timeline (Gantt Schedule)", "30"),
-        ("Table 4.2", "Project Implementation Phase Timeline (Gantt Schedule)", "31"),
-        ("Table 4.3", "PESTEL Risk Analysis Factors", "32"),
-        ("Table 4.4", "Project Phase Risk Assessment Matrix", "34"),
-        ("Table 4.5", "Project Budget and Resource Requirements Breakdown", "36"),
-        ("Table 5.1", "Requirements Specification Summary", "38"),
-        ("Table 5.2", "Comparing Features of Processors and Compute Platforms", "42"),
-        ("Table 5.3", "Comparing Specifications of Location & Environmental Sensors", "44"),
-        ("Table 5.4", "Mapping Traceback Layers with IoTWF Reference Model", "50"),
-        ("Table 5.5", "Description of Domain Model Entities", "51"),
-        ("Table 7.1", "Observations of Proximity Test Points and Response Times", "74"),
-        ("Table 7.2", "Comparative Evaluation of Indoor vs Outdoor GPS Accuracy", "75")
+        ("Table 2.1", "Comprehensive Summary of Literature Survey Papers", "23"),
+        ("Table 4.1", "Project Planning Phase Timeline (Gantt Schedule)", "37"),
+        ("Table 4.2", "Project Implementation Phase Timeline (Gantt Schedule)", "38"),
+        ("Table 4.3", "PESTEL Risk Analysis Factors", "40"),
+        ("Table 4.4", "Project Phase Risk Assessment Matrix", "41"),
+        ("Table 4.5", "Project Budget and Resource Requirements Breakdown", "43"),
+        ("Table 5.1", "Requirements Specification Summary", "46"),
+        ("Table 5.2", "Comparing Features of Processors and Compute Platforms", "53"),
+        ("Table 5.3", "Comparing Specifications of Location & Environmental Sensors", "55"),
+        ("Table 5.4", "Mapping Traceback Layers with IoTWF Reference Model", "63"),
+        ("Table 5.5", "Description of Domain Model Entities", "64"),
+        ("Table 7.1", "Observations of Proximity Test Points and Response Times", "92"),
+        ("Table 7.2", "Comparative Evaluation of Indoor vs Outdoor GPS Accuracy", "93")
     ]
     for tbl_no, cap, pg in tables_list:
         p = doc.add_paragraph()

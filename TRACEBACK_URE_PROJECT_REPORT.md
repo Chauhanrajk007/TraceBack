@@ -9,10 +9,10 @@
 # TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION
 
 **Submitted by:**  
-**CHAUHAN RAJ K - 20231CSE0072**  
+**CHAUHAN RAJ K - 20241CIT0119**  
 
 **Under the guidance of,**  
-**Dr. [Guide Name]**  
+**Dr. Ranjitha**  
 Assistant Professor  
 Department of Cyber Security and Intelligent System  
 PSAIAC  
@@ -37,9 +37,9 @@ PSAIAC
 
 ## BONAFIDE CERTIFICATE
 
-Certified that this report titled **“TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION”** is a bonafide work of **CHAUHAN RAJ K (20231CSE0072)**, who have successfully carried out the URE project work and submitted the report for partial fulfilment of the requirements for the award of the degree of **BACHELOR OF TECHNOLOGY in COMPUTER SCIENCE AND ENGINEERING (Cyber Security and Intelligent System)**, during 2026-27.
+Certified that this report titled **“TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION”** is a bonafide work of **CHAUHAN RAJ K (20241CIT0119)**, who have successfully carried out the URE project work and submitted the report for partial fulfilment of the requirements for the award of the degree of **BACHELOR OF TECHNOLOGY in COMPUTER SCIENCE AND ENGINEERING (Cyber Security and Intelligent System)**, during 2026-27.
 
-| Mr/Ms/Dr. [Guide Name]<br>Assistant Professor<br>Project Guide<br>Dept. of Cybersecurity and Intelligent System<br>PSAIAC, Presidency University | Dr. Rakheeba Taseen, Dr. Sridevi S<br>Assistant Professor<br>URE - Project Coordinators<br>Dept. of Cybersecurity and Intelligent System<br>PSAIAC, Presidency University |
+| Dr. Ranjitha<br>Assistant Professor<br>Project Guide<br>Dept. of Cybersecurity and Intelligent System<br>PSAIAC, Presidency University | Dr. Rakheeba Taseen, Dr. Sridevi S<br>Assistant Professor<br>URE - Project Coordinators<br>Dept. of Cybersecurity and Intelligent System<br>PSAIAC, Presidency University |
 | :--- | :--- |
 | **Dr. Sampath A K**<br>Professor & Head of the Department<br>Dept. of Cybersecurity and Intelligent System<br>PSAIAC, Presidency University | **Dr. Shakkeera L**<br>Dean<br>PSAIAC, Presidency University |
 
@@ -61,7 +61,7 @@ Certified that this report titled **“TRACEBACK: A SECURE GEOLOCATION-ANCHORED 
 I the student of final year B.Tech in COMPUTER SCIENCE AND ENGINEERING, CYBERSECURITY AND INTELLIGENT SYSTEM at Presidency University, Bengaluru, named **CHAUHAN RAJ K**, hereby declare that the project work titled **“TRACEBACK: A SECURE GEOLOCATION-ANCHORED TEMPORAL MEMORY NETWORK USING ADAPTIVE PROXIMITY VERIFICATION”** has been independently carried out by us and submitted in partial fulfillment for the award of the degree of B.Tech in COMPUTER SCIENCE AND ENGINEERING (Cybersecurity and Intelligent System) during the academic year of 2026-27. Further, the matter embodied in the project has not been submitted previously by anybody for the award of any Degree or Diploma to any other institution.
 
 **CHAUHAN RAJ K**  
-USN: 20231CSE0072  
+USN: 20241CIT0119  
 Signature: ______________________  
 PLACE: BENGALURU  
 DATE: 25th November 2026  
@@ -72,7 +72,7 @@ DATE: 25th November 2026
 
 For completing this URE project work, we have received the support and the guidance from many people whom I would like to mention with deep sense of gratitude and indebtedness. We extend our gratitude to our beloved Chancellor, Vice Chancellor, Pro-Vice Chancellor, and Registrar for their support and encouragement in completion of the project. 
 
-I would like to sincerely thank my guide **Dr. [Guide Name]**, Designation, Department of CSI, PSAIAC, Presidency University, for his/her moral support, motivation, timely guidance and encouragement provided to us during the period of our project work.
+I would like to sincerely thank my guide **Dr. Ranjitha**, Assistant Professor, Department of CSI, PSAIAC, Presidency University, for his/her moral support, motivation, timely guidance and encouragement provided to us during the period of our project work.
 
 I am also thankful to **Dr. Sampath A K**, Professor and Head of the Department, Department of CSI, PSAIAC, Presidency University, for his mentorship and encouragement. 
 

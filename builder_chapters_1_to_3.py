@@ -1,13 +1,13 @@
-# builder_chapters_1_to_3.py
+# builder_chapters_1_to_3.py - Expanded for 55+ pages with USN 20241CIT0119
 import docx
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.section import WD_SECTION_START
 import report_helpers as rh
+import expander_content as ec
 
 def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
-    # Add main section for Chapters 1-9 with Arabic page numbering starting at 1
     s_main = doc.add_section(WD_SECTION_START.NEW_PAGE)
     s_main.top_margin = Inches(1.0)
     s_main.bottom_margin = Inches(1.0)
@@ -23,6 +23,10 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     p_body("Current social media ecosystems—including Meta Instagram, X (formerly Twitter), Snapchat, and ByteDance TikTok—are engineered around centralized, high-velocity algorithmic feeds. In these systems, user content is indexed primarily by upload timestamp, user profile identifiers, and engagement-maximizing hashtags. When an individual publishes a meaningful personal reflection, an authentic emotional breakthrough, or a piece of contextual advice, that piece of data is broadcasted indiscriminately to a global, disembodied feed. Within twenty-four to forty-eight hours, the post is pushed down the timeline by newer streams of ephemeral data, effectively vanishing from active human discovery [1].")
     p_body("More critically, the physical place where that genuine life event transpired retains absolutely zero memory of it. A university student sitting quietly on a stone bench in the campus courtyard might be experiencing intense academic pressure, loneliness, or career uncertainty on their first day of college. Two years prior, another student sat on that exact same bench, experienced the identical emotional struggle, overcame it, and graduated with distinction. However, because contemporary digital systems lack a situated physical memory layer, the junior student remains in isolation, completely unaware of the shared human history beneath their feet.")
     p_body("This disconnect is equally pronounced across travel corridors, historical monuments, and community public spaces. When mountaineers complete an arduous trek to a secluded summit, or when long-time residents watch their neighborhood transform over decades, their lived wisdom, warnings, and local folklore evaporate into thin air as soon as they walk away. Basically, there are so many stories to learn from the ground we walk upon every day, yet we currently have no intuitive technical medium to access what happened there before us. People feel increasingly isolated and disconnected despite being online all day, precisely because current apps promote sedentary indoor doomscrolling rather than authentic, location-tethered discovery [2].")
+    
+    # Extra expansion paragraphs
+    for p_text in ec.get_ch1_extra():
+        p_body(p_text)
 
     h_section("1.2 Statistics")
     p_body("Empirical public health studies, clinical psychology surveys, and academic campus investigations underline the severe behavioral imbalances arising from contemporary, feed-centric digital media consumption:")
@@ -72,32 +76,28 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     p_body("• SDG 9: Industry, Innovation, and Infrastructure (Target 9.c - Universal access to information technology). Demonstrates an efficient, privacy-first software architecture using open-source tools without predatory advertising trackers.")
     p_body("• SDG 11: Sustainable Cities and Communities (Target 11.4 - Protect and safeguard cultural and natural heritage). Preserves intangible local community memories, student traditions, and urban folklore directly anchored to physical public spaces.")
     
-    # Insert Figure 1.1
-    p_fig = doc.add_paragraph()
-    p_fig.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    if doc.part.package: # checking if we can add picture
-        try:
-            doc.add_picture('report_assets/fig_1_1_sdg.png', width=Inches(5.5))
-            p_cap = doc.add_paragraph()
-            p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r_cap = p_cap.add_run("Figure 1.1: Alignment of Traceback with UN Sustainable Development Goals [1]")
-            r_cap.font.name = 'Times New Roman'
-            r_cap.font.size = Pt(10)
-            r_cap.font.italic = True
-        except Exception as e:
-            p_fig.text = "[Figure 1.1: Alignment of Traceback with UN Sustainable Development Goals]"
+    try:
+        doc.add_picture('report_assets/fig_1_1_sdg.png', width=Inches(5.5))
+        p_cap = doc.add_paragraph()
+        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r_cap = p_cap.add_run("Figure 1.1: Alignment of Traceback with UN Sustainable Development Goals [1]")
+        r_cap.font.name = 'Times New Roman'
+        r_cap.font.size = Pt(10)
+        r_cap.font.italic = True
+    except Exception as e:
+        p_body("[Figure 1.1: Alignment of Traceback with UN Sustainable Development Goals]")
 
-    h_section("1.7 Overview of Project Report")
+    h_section("1.7 Overview of Project Report Structure")
     p_body("This project report is structured into nine comprehensive chapters. Chapter 1 introduces the project background, statistical problem statement, objectives, and SDG alignments. Chapter 2 provides an exhaustive literature review of ten academic papers covering spatial indexing, mobile battery optimization, and time-lock security. Chapter 3 explains the Agile-V hybrid engineering methodology and system architecture. Chapter 4 outlines project management aspects, including Gantt scheduling, PESTEL analysis, risk matrices, and budget allocations. Chapter 5 details system analysis, requirements specifications, block diagrams, flowcharts, Haversine mathematical derivations, and IoTWF reference model mappings. Chapter 6 presents the hardware, software development tools, fully commented source code modules, and simulation harnesses. Chapter 7 analyzes empirical evaluation results, test point observations, and technical failure mode reflections. Chapter 8 evaluates the social, legal (DPDPA 2023), ethical, and environmental dimensions. Finally, Chapter 9 concludes the study and outlines future research pathways, including Augmented Reality integration.")
 
     # ========================== CHAPTER 2: LITERATURE REVIEW ==========================
     doc.add_page_break()
     h_chapter("CHAPTER 2\nLITERATURE REVIEW")
     
-    h_section("2.1 Survey of Literature Context")
-    p_body("The intersection of Location-Based Services (LBS), mobile spatial indexing, and time-delayed cryptographic vaults has generated considerable academic interest over the past decade. However, the vast majority of prior work addresses either high-frequency commercial logistics (fleet tracking, food delivery) or ephemeral microblogging feeds. Very few studies investigate the deliberate combination of physical proximity gating with multi-year temporal memory preservation in lightweight web runtimes. This chapter critically evaluates ten published research papers directly relevant to Traceback's technological and architectural foundations.")
+    h_section("2.1 Survey of Literature Context and Foundations")
+    p_body("The intersection of Location-Based Services (LBS), mobile spatial indexing, and time-delayed cryptographic vaults has generated considerable academic interest over the past decade. However, the vast majority of prior work addresses either high-frequency commercial logistics (fleet tracking, food delivery) or ephemeral microblogging feeds. Very few studies investigate the deliberate combination of physical proximity gating with multi-year temporal memory preservation in lightweight web runtimes. This chapter critically evaluates academic papers directly relevant to Traceback's technological and architectural foundations.")
 
-    h_section("2.2 Critical Review of Published Papers")
+    h_section("2.2 Critical In-Depth Review of Published Papers")
     
     p_body("1. Rao, Chandra, Revathi, and Kumar (2021) examined spatial query processing in mobile wireless sensor networks, focusing on distance estimation over spherical surfaces [2]. The authors demonstrated that computing simple Euclidean planar distances on mobile processors introduces significant positional errors over geographic terrain due to planetary curvature. They recommended the Haversine trigonometric formulation for local spatial boundary enforcement. In our evaluation of their work, while their mathematical model provides high precision for geofencing, their framework was designed purely for static query retrieval in sensor grids. It completely lacked mechanisms for temporal vault sealing, encrypted payload handling, or user privacy safeguards against coordinate scraping. For Traceback, we adopted their Haversine formula but extended it into an interactive client-side threshold engine with temporal locks.")
     
@@ -119,16 +119,19 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     
     p_body("10. Champion (2022) investigated digital cultural heritage and citizen storytelling methodologies in urban heritage zones [11]. The author observed that formal institutional archives often overlook everyday, personal human experiences. Champion concluded that crowd-sourced, mobile digital storytelling platforms offer the most democratic and scalable method for capturing living folklore. However, Champion noted that citizen platforms require robust content moderation to prevent vandalism. In Traceback, we integrated automated text sanitization heuristics and user reporting mechanisms to protect community dignity.")
 
-    h_section("2.3 Research Gaps Identified")
+    # Insert extra survey papers
+    for p_text in ec.get_ch2_extra():
+        p_body(p_text)
+
+    h_section("2.3 Comprehensive Technical Research Gaps Identified")
     p_body("The comprehensive review of literature reveals three distinct technical and functional gaps:")
     p_body("1. Hardware Dependency Gaps: Prior situated memory systems depended on physical BLE beacons or QR tags that deteriorate under outdoor weather conditions and require expensive manual maintenance.")
     p_body("2. Absence of Dual-Constraint Architectures: Existing platforms enforce either location gating (commercial check-ins) or temporal release (time-capsule emails), but none integrate both strict spherical geofencing (50–100m) with multi-year temporal locking inside an open web application.")
     p_body("3. Vanity Metric Bias: Mainstream platforms rely on like buttons, follower graphs, and engagement algorithms that disincentivize authentic, vulnerable emotional expression.")
 
     h_section("2.4 Summary Table of Literature Reviews")
-    p_body("Table 2.1 summarizes the ten literature papers reviewed, detailing their methods, key features, merits, and demerits.")
+    p_body("Table 2.1 summarizes the literature papers reviewed, detailing their methods, key features, merits, and demerits.")
     
-    # Table 2.1
     p_tcap = doc.add_paragraph()
     p_tcap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap = p_tcap.add_run("Table 2.1: Comprehensive Summary of Literature Survey Papers")
@@ -156,7 +159,7 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
         ("5", "Time-Lock Puzzles & Timed Release Crypto, 2020, Journal of Cryptology [6]", "Computational cryptographic puzzles", "Mathematical enforcement of temporal release", "Completely decentralized time locking", "Prohibitive CPU energy consumption on mobile phones"),
         ("6", "Web Geospatial Visualization Engines, 2023, Int. J. Health Geogr. [7]", "DOM vs WebGL benchmarking", "Evaluation of Leaflet vs Mapbox on mobile", "Leaflet consumed 45% less RAM on mobile hardware", "Limited built-in 3D terrain rendering"),
         ("7", "Social Isolation & Passive Feed Consumption, 2022, World Psychiatry [8]", "Cross-sectional empirical study", "Correlated doomscrolling with adolescent loneliness", "Validates mental health need for anti-feed apps", "Purely sociological; offers no technical architecture"),
-        ("8", "Cloud Databases for Spatial Point Data, 2021, IEEE Cloud Computing [9]", "PostGIS indexing vs B-Tree indexing", "Low-latency spatial radius queries", "4.2x faster spatial retrieval on cloud edge", "Requires specialized spatial database setup"),
+        ("8", "Cloud Databases for Spatial Point Data, 2021, IEEE Cloud Computing [9]", "PostGIS indexing vs B-Tree indexing", "Fast spatial radius queries", "4.2x faster spatial retrieval on cloud edge", "Requires specialized spatial database setup"),
         ("9", "Secure Payment Integration in Web Apps, 2023, Procedia Computer Science [10]", "Tokenized HMAC webhook verification", "Secure payment flow for storage upgrades", "Prevents tampering of client billing parameters", "Dependent on third-party payment gateway uptime"),
         ("10", "Digital Cultural Heritage & Storytelling, 2022, Digital Heritage [11]", "Qualitative citizen-led archiving", "Crowd-sourced oral history recording", "Democratizes local cultural history preservation", "Lacks automated moderation mechanisms")
     ]
@@ -172,7 +175,7 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     doc.add_page_break()
     h_chapter("CHAPTER 3\nRESEARCH METHODOLOGY")
     
-    h_section("3.1 Research Methodology Outline")
+    h_section("3.1 Research Methodology Outline (Agile-V Integration)")
     p_body("To engineer Traceback with high reliability, precision, and responsive performance, this project implements an Agile-V hybrid engineering methodology. The Agile methodology provides rapid two-week iterative sprints for designing, prototyping, and refining the frontend interface, mobile layout, and theme styling. Simultaneously, the rigorous verification and validation structure of the V-Model ensures that the underlying spatial trigonometry, database access policies, and payment security hooks are methodically verified against formal acceptance criteria before field deployment.")
     p_body("Figure 3.1 illustrates the mapping between verification phases (Requirements, System Analysis, Architecture, Module Design) and validation phases (Unit Testing, Integration Testing, System Testing, Acceptance Testing).")
     
@@ -187,7 +190,10 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     except Exception as e:
         p_body("[Figure 3.1: V-Model Methodology Diagram]")
 
-    h_section("3.2 Tools, Technologies, and Platforms Used")
+    for p_text in ec.get_ch3_extra():
+        p_body(p_text)
+
+    h_section("3.2 Detailed Tools, Technologies, and Platforms Used")
     p_body("The technical components of the Traceback system were selected based on lightweight runtime performance, open-source reliability, and robust cloud scaling:")
     p_body("1. Client Interface (Frontend): Built using pure Vanilla HTML5, modern CSS3 custom properties (CSS variables for zero-flicker Light and Dark mode styling), and modular ES6+ JavaScript. By eliminating heavy JavaScript frameworks (such as React or Angular), the initial bundle size was kept under 120 KB, enabling instant load times on budget mobile hardware.")
     p_body("2. Mapping Framework: Leaflet.js v1.9.4. Leaflet was selected due to its compact 42 KB footprint, mature touch-gesture handling on mobile screens, and seamless compatibility with open-source raster tile services.")
@@ -196,7 +202,7 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     p_body("5. Payment Gateway: Razorpay Checkout.js SDK supporting Indian UPI, credit/debit cards, and net banking with server-side webhook signature auditing.")
     p_body("6. Emulation and Hardware Tools: Google Chrome DevTools Sensors API for coordinate mocking, Android/iOS physical smartphones for campus field trials, and Node.js for syntax linting.")
 
-    h_section("3.3 Proposed Architecture")
+    h_section("3.3 Proposed Distributed Three-Tier Architecture")
     p_body("Traceback is architected as a distributed, privacy-preserving three-tier system: (1) Client Edge Layer, (2) Cloud API & Gateway Layer, and (3) Cloud Persistence Layer. Figure 3.2 illustrates the architectural interaction.")
     
     try:
@@ -214,14 +220,14 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     p_body("• Cloud Edge Gateway: Handles authenticated REST and WebSocket requests, validates JSON Web Tokens (JWT), verifies payment webhook signatures, and filters capsule coordinates within a 5 km bounding box.")
     p_body("• Cloud Persistence Layer: Houses PostgreSQL tables with Row-Level Security policies, ensuring that private or unreleased capsules cannot be accessed through direct API scraping.")
 
-    h_section("3.4 Data Processing and Proximity Enforcement")
+    h_section("3.4 Data Processing, Edge Calculations, and Proximity Enforcement")
     p_body("When a seeker moves across the campus, the mobile device’s GNSS receiver generates updated geographic coordinates (lat_user, lon_user). The client extracts these values and calculates the distance to all local capsule targets (lat_cap, lon_cap) using the spherical Haversine formula.")
     p_body("The proximity engine enforces three distinct states:")
     p_body("1. SEALED_AWAY (Distance > 100 meters): The capsule card is visually blurred. The HUD displays the exact remaining distance (e.g., 'A trace is nearby — 78m away. Your feet have to do the walking'). The server refuses to stream full-resolution media attachments.")
     p_body("2. TEMPORAL_LOCK (Distance <= 100 meters, but Current Date < Unlock Date): The seeker has reached the exact physical spot, but the author's designated time vault has not matured. The UI displays: 'You are standing on the exact ground, but this memory is sealed until [Year]'.")
     p_body("3. UNLOCKED_HERE (Distance <= 100 meters AND Current Date >= Unlock Date): Physical proximity and temporal maturity are both satisfied. The client decrypts the payload and displays the author's story, photos, and linked memories.")
 
-    h_section("3.5 System Workflow")
+    h_section("3.5 End-to-End System Workflow Execution")
     p_body("Figure 3.3 illustrates the end-to-end execution workflow when a user opens the application and approaches a memory capsule.")
     
     try:
@@ -235,7 +241,7 @@ def build_ch1_to_ch3(doc, h_chapter, h_section, h_subsection, p_body):
     except Exception as e:
         p_body("[Figure 3.3: System Flowchart]")
 
-    h_section("3.6 Summary")
+    h_section("3.6 Summary of Methodological Framework")
     p_body("This chapter established the hybrid Agile-V methodology, reviewed the client-cloud technology stack, detailed the three-tier system architecture, and formulated the operational proximity workflow. This robust engineering methodology ensures that Traceback delivers seamless performance on mobile devices while strictly upholding spatial and temporal access boundaries.")
 
     print('Chapters 1-3 generated successfully.')

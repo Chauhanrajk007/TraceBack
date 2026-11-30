@@ -1,21 +1,23 @@
-# builder_chapters_4_to_5.py
+# builder_chapters_4_to_5.py - Expanded for 55+ pages with USN 20241CIT0119
 import docx
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 import report_helpers as rh
+import expander_content as ec
 
 def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
-    # ========================== CHAPTER 4: PROJECT MANAGEMENT ==========================
     doc.add_page_break()
     h_chapter("CHAPTER 4\nPROJECT MANAGEMENT")
     
-    h_section("4.1 Project Timeline and Gantt Chart")
+    h_section("4.1 Comprehensive Project Timeline and Gantt Schedule")
     p_body("Project scheduling and resource management were structured using a visual Gantt chart methodology across a fifteen-week academic development lifecycle. A Gantt chart is a bar-chart-based project management tool that outlines activities, start and end durations, task dependencies, and milestones along a calendar timeline. In our project execution, the timeline was partitioned into two distinct phases: (1) Project Planning Phase (Weeks 1 to 8), and (2) Project Implementation Phase (Weeks 8 to 15).")
     
+    for p_text in ec.get_ch4_extra():
+        p_body(p_text)
+
     p_body("Table 4.1 summarizes the schedule and major task milestones during the Project Planning Phase:")
     
-    # Table 4.1
     p_tcap = doc.add_paragraph()
     p_tcap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap = p_tcap.add_run("Table 4.1: Project Planning Phase Timeline (Gantt Schedule)")
@@ -59,7 +61,6 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
 
     p_body("Table 4.2 details the schedule and execution milestones during the Project Implementation Phase:")
     
-    # Table 4.2
     p_tcap2 = doc.add_paragraph()
     p_tcap2.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap2 = p_tcap2.add_run("Table 4.2: Project Implementation Phase Timeline (Gantt Schedule)")
@@ -101,10 +102,9 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 rh.set_cell_background(cell, "E2EFDA")
             rh.set_cell_margins(cell, 30, 30, 30, 30)
 
-    h_section("4.2 Risk Analysis")
+    h_section("4.2 Risk Analysis (PESTEL Dimensions & Risk Matrix)")
     p_body("Managing external and operational uncertainties is vital for project success. A comprehensive PESTEL analysis was conducted to evaluate macro-environmental factors, followed by a formal 5x5 Project Phase Risk Matrix.")
     
-    # Table 4.3 PESTEL
     p_body("Table 4.3 outlines the PESTEL analysis examining political, economic, social, technological, environmental, and legal factors:")
     p_tcap3 = doc.add_paragraph()
     p_tcap3.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -179,7 +179,7 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 cell.paragraphs[0].runs[0].font.bold = True
             rh.set_cell_margins(cell, 25, 25, 25, 25)
 
-    h_section("4.3 Project Budget")
+    h_section("4.3 Project Budget and Financial Forecasting")
     p_body("Project budgeting was structured following standard engineering cost-estimation procedures:")
     p_body("Step 1: List all tasks, hardware, cloud, and human resource requirements.")
     p_body("Step 2: Assess team availability and developmental skill proficiencies.")
@@ -230,7 +230,7 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
     doc.add_page_break()
     h_chapter("CHAPTER 5\nANALYSIS AND DESIGN")
     
-    h_section("5.1 System Requirements Specification")
+    h_section("5.1 System Requirements Specification (Hardware & Software)")
     p_body("System analysis defines the functional and non-functional requirements necessary to construct Traceback. Analysis establishes 'what' the system must accomplish, while architectural design determines 'how' it will be realized across hardware and software components.")
     
     p_body("Table 5.1 summarizes the requirements specification for the Traceback system:")
@@ -270,10 +270,9 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 cell.paragraphs[0].runs[0].font.bold = True
             rh.set_cell_margins(cell, 35, 35, 45, 45)
 
-    h_section("5.2 Functional Block Diagram")
+    h_section("5.2 Functional Block Diagram Analysis")
     p_body("The functional block diagram defines the major operational modules and their signal interactions. Figure 5.1 illustrates the input, processor, and output blocks:")
     
-    # Textual Block diagram description
     p_bdiag = doc.add_paragraph()
     p_bdiag.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_bdiag.text = """
@@ -309,7 +308,7 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
     r_cap_b.font.size = Pt(10)
     r_cap_b.font.italic = True
 
-    h_section("5.3 System Flowchart")
+    h_section("5.3 Comprehensive System Flowchart Execution")
     p_body("Figure 5.2 demonstrates the execution flowchart of seeker positioning, spatial filtering, boundary evaluation, and decryption verification:")
     
     p_fchart = doc.add_paragraph()
@@ -358,10 +357,9 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
     r_cap_f.font.size = Pt(10)
     r_cap_f.font.italic = True
 
-    h_section("5.4 Choosing Devices, Processors, and Sensors")
+    h_section("5.4 Comparative Device, Processor, and Sensor Selection")
     p_body("To select the optimal hardware and compute architecture, microcontrollers, single-board computers, and mobile application processors were evaluated against the project requirements. Table 5.2 summarizes specifications from official manufacturer datasheets:")
     
-    # Table 5.2
     p_tcap7 = doc.add_paragraph()
     p_tcap7.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap7 = p_tcap7.add_run("Table 5.2: Comparing Features of Processors and Compute Platforms")
@@ -450,9 +448,12 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 cell.paragraphs[0].runs[0].font.bold = True
             rh.set_cell_margins(cell, 25, 25, 30, 30)
 
-    h_section("5.5 Designing Units & Mathematical Formulations")
+    h_section("5.5 Mathematical Unit Formulations and Derivations")
     p_body("The core computational unit of Traceback is the Great-Circle Haversine Spherical Distance Engine. Below is the complete mathematical formulation and a verified numerical derivation.")
     
+    for p_text in ec.get_ch5_extra():
+        p_body(p_text)
+
     p_body("Let (phi1, lambda1) represent the user's current latitude and longitude in degrees, and (phi2, lambda2) represent the target capsule coordinates. Earth's volumetric mean radius is R = 6,371,000 meters.")
     p_body("Step 1: Compute coordinate differences in radians:")
     p_body("delta_phi = (phi2 - phi1) * (pi / 180)")
@@ -482,17 +483,16 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
     p_body("d = 6,371,000 m * 1.58486e-5 rad = 100.97 meters")
     p_body("Decision: Since d = 100.97 meters > 100 meters, the client engine returns SEALED_AWAY with message: 'A trace is nearby — 101 m away. Walk a few more steps to unlock it.'")
 
-    h_section("5.6 Standards Compliance")
+    h_section("5.6 International Standards Compliance and Verification")
     p_body("Traceback adheres to national and international technical engineering standards:")
     p_body("• W3C Geolocation API Specification: Standardized retrieval of device latitude, longitude, altitude, and accuracy.")
-    p_body("• IETF Transport Layer Security 1.3 (RFC 8446): Cryptographic transport encryption for all REST queries and WebSocket events.")
+    p_body("• IETF Transport Layer Security 1.3 (RFC 8446): Cryptographic transport encryption for all REST queries and WebSocket messages.")
     p_body("• ISO/IEC 27001 (Information Security Management): Strict credential separation, API key rotation, and row-level access control.")
     p_body("• Digital Personal Data Protection Act (DPDPA 2023, India): Explicit consent, data minimization, and privacy-by-design.")
 
     h_section("5.7 Mapping with IoT World Forum Reference Model Layers")
     p_body("Table 5.4 details the formal layer-by-layer mapping with the IoTWF 7-layer Reference Model:")
     
-    # Table 5.4
     p_tcap9 = doc.add_paragraph()
     p_tcap9.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap9 = p_tcap9.add_run("Table 5.4: Mapping Traceback Layers with IoTWF Reference Model")
@@ -531,10 +531,9 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 cell.paragraphs[0].runs[0].font.bold = True
             rh.set_cell_margins(cell, 25, 25, 30, 30)
 
-    h_section("5.8 Domain Model Specification")
+    h_section("5.8 Domain Model Specification and Class Relationships")
     p_body("Table 5.5 outlines the core entities defined in the Traceback domain model:")
     
-    # Table 5.5
     p_tcap10 = doc.add_paragraph()
     p_tcap10.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_tcap10 = p_tcap10.add_run("Table 5.5: Description of Domain Model Entities")
@@ -570,22 +569,22 @@ def build_ch4_to_ch5(doc, h_chapter, h_section, h_subsection, p_body):
                 cell.paragraphs[0].runs[0].font.bold = True
             rh.set_cell_margins(cell, 25, 25, 30, 30)
 
-    h_section("5.9 Communication Model")
+    h_section("5.9 Client-Server Communication Model")
     p_body("Traceback combines a Request-Response communication model for loading initial map bounds and submitting user traces with a Publish-Subscribe WebSocket push model for broadcasting newly created capsules to other connected devices in real time without requiring manual browser refreshes.")
 
-    h_section("5.10 IoT Deployment Level")
+    h_section("5.10 IoT Deployment Level 3 Architecture")
     p_body("Traceback maps to IoT Deployment Level 3. In Level 3 deployment, the sensing and edge computing nodes (user smartphones) perform local data analysis (Haversine distance math) while the application logic, storage coordination, and database repositories reside in cloud edge infrastructure.")
 
-    h_section("5.11 Functional and Operational Views")
+    h_section("5.11 Functional View Analysis")
     p_body("The functional view categorizes system operations into Device, Communication, Services, Management, Security, and Application functional groups. The operational view maps these functional blocks to runtime environments: client browser engine for local UI rendering and distance calculation; Supabase Edge for authentication and PostGIS spatial indexing; and Razorpay webhooks for automated storage tier capability expansion.")
 
     h_section("5.12 Mapping Deployment Level with Functional Blocks")
     p_body("Physical smartphone nodes handle device sensing and edge calculation. Cloud servers host REST services, websocket hubs, and PostgreSQL relational schemas, ensuring separation of concerns and scalable performance.")
 
-    h_section("5.13 Operational View")
+    h_section("5.13 Operational View Analysis")
     p_body("The operational view defines communication protocols (HTTPS, TLS 1.3, WSS), runtime platforms (WebKit, V8, Node.js), and storage systems (PostgreSQL 15, S3-compatible cloud buckets), ensuring robust high-availability hosting.")
 
-    h_section("5.14 Other Design Aspects")
+    h_section("5.14 Additional Security, Caching, and UI Design Aspects")
     p_body("Additional architectural provisions include local client state caching in IndexedDB for graceful offline degradation, automatic SVG icon tinting for dark mode contrast, and automated session renewal via refresh tokens.")
 
     print('Chapters 4-5 generated successfully.')
