@@ -25,7 +25,207 @@ const Data = (() => {
     purgeSeedData();
   };
 
+  const DEMO_PROFILES = {
+    "demo-user-aarav": "Aarav M.",
+    "demo-user-sneha": "Sneha R.",
+    "demo-user-karthik": "Karthik V.",
+    "demo-user-meera": "Meera K.",
+    "demo-user-rohan": "Rohan D.",
+    "demo-user-ananya": "Ananya S.",
+    "demo-user-vikram": "Vikram N.",
+    "demo-user-divya": "Divya P.",
+    "demo-user-zaid": "Zaid A."
+  };
+
+  const DEMO_PLACES = [
+    {
+      id: "demo-place-presidency",
+      name: "Presidency University Library Steps",
+      lat: 13.16824,
+      lng: 77.53412,
+      is_demo: true,
+      created_at: "2022-08-14T09:30:00Z"
+    },
+    {
+      id: "demo-place-cubbon",
+      name: "Cubbon Park Old Banyan Bench",
+      lat: 12.9763,
+      lng: 77.5929,
+      is_demo: true,
+      created_at: "2021-11-05T07:15:00Z"
+    },
+    {
+      id: "demo-place-nandi",
+      name: "Nandi Hills Sunrise Wall",
+      lat: 13.3702,
+      lng: 77.6835,
+      is_demo: true,
+      created_at: "2023-01-22T06:05:00Z"
+    }
+  ];
+
+  const DEMO_MEMORIES = [
+    // Place 1: Presidency University Library Steps (3 memories)
+    {
+      id: "demo-mem-1",
+      place_id: "demo-place-presidency",
+      author_id: "demo-user-aarav",
+      note: "First week of B.Tech. Sat on these exact bottom steps with a cold coffee, didn't know a single soul on campus, and genuinely wondered if I'd survive four years here. Today I just submitted my final project. It gets so much better — trust the slow days.",
+      lat: 13.16824,
+      lng: 77.53412,
+      year: 2022,
+      connects: 47,
+      tag: "Campus Life",
+      unlock_at: "2023-08-14T09:30:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2022-08-14T09:30:00Z"
+    },
+    {
+      id: "demo-mem-2",
+      place_id: "demo-place-presidency",
+      author_id: "demo-user-sneha",
+      note: "Pulled an all-nighter before Cryptography viva right under this lamp post. Met my closest friend here at 2 AM because we both forgot our ID cards. If you're stressed about exams right now, breathe — you're doing fine.",
+      lat: 13.16826,
+      lng: 77.53415,
+      year: 2024,
+      connects: 23,
+      tag: "Exam Night",
+      unlock_at: "2024-05-10T02:15:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2024-05-10T02:15:00Z"
+    },
+    {
+      id: "demo-mem-3",
+      place_id: "demo-place-presidency",
+      author_id: "demo-user-karthik",
+      note: "Watched the monsoon rain roll over Yelahanka from the top step after our hackathon win. Left a little promise here to come back when we're all working in different cities.",
+      lat: 13.16821,
+      lng: 77.53409,
+      year: 2025,
+      connects: 11,
+      tag: "Monsoon",
+      unlock_at: "2025-07-19T17:40:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2025-07-19T17:40:00Z"
+    },
+
+    // Place 2: Cubbon Park Old Banyan Bench (3 memories)
+    {
+      id: "demo-mem-4",
+      place_id: "demo-place-cubbon",
+      author_id: "demo-user-meera",
+      note: "Came here right after resigning from a job that was draining me. Sat under this banyan for three hours listening to the wind and decided to start over. Best decision I ever made.",
+      lat: 12.9763,
+      lng: 77.5929,
+      year: 2021,
+      connects: 64,
+      tag: "Fresh Start",
+      unlock_at: "2022-01-01T08:00:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2021-11-05T07:15:00Z"
+    },
+    {
+      id: "demo-mem-5",
+      place_id: "demo-place-cubbon",
+      author_id: "demo-user-rohan",
+      note: "Brought a sketchbook here every Sunday morning for a whole year. People walk past so fast, but if you sit still for 20 minutes, this tree feels like another world.",
+      lat: 12.97632,
+      lng: 77.59288,
+      year: 2023,
+      connects: 31,
+      tag: "Slow Morning",
+      unlock_at: "2023-09-12T08:30:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2023-09-12T08:30:00Z"
+    },
+    {
+      id: "demo-mem-6",
+      place_id: "demo-place-cubbon",
+      author_id: "demo-user-ananya",
+      note: "Read someone's note here and smiled for the first time all week. Leaving mine so the next person who sits on the left corner knows they're not alone.",
+      lat: 12.97628,
+      lng: 77.59292,
+      year: 2025,
+      connects: 14,
+      tag: "Kindness",
+      unlock_at: "2025-03-04T09:10:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2025-03-04T09:10:00Z"
+    },
+
+    // Place 3: Nandi Hills Sunrise Wall (3 memories)
+    {
+      id: "demo-mem-7",
+      place_id: "demo-place-nandi",
+      author_id: "demo-user-vikram",
+      note: "Rode up at 4:15 AM in freezing fog, couldn't see two feet ahead. Ten minutes later the clouds parted like an ocean. Never skip the early mornings.",
+      lat: 13.3702,
+      lng: 77.6835,
+      year: 2023,
+      connects: 52,
+      tag: "Sunrise",
+      unlock_at: "2023-02-01T06:15:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2023-01-22T06:05:00Z"
+    },
+    {
+      id: "demo-mem-8",
+      place_id: "demo-place-nandi",
+      author_id: "demo-user-divya",
+      note: "Came here alone for my 21st birthday. Thought it would feel lonely, ended up sharing hot chai with three strangers watching the sky turn gold.",
+      lat: 13.37022,
+      lng: 77.68352,
+      year: 2024,
+      connects: 19,
+      tag: "Solo Trip",
+      unlock_at: "2024-06-18T06:20:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2024-06-18T06:20:00Z"
+    },
+    {
+      id: "demo-mem-9",
+      place_id: "demo-place-nandi",
+      author_id: "demo-user-zaid",
+      note: "Still chilly even with a jacket. Worth every minute of the climb — if you're reading this at 6 AM, go grab a masala chai by the gate.",
+      lat: 13.37018,
+      lng: 77.68348,
+      year: 2026,
+      connects: 8,
+      tag: "Trail Tip",
+      unlock_at: "2026-01-10T06:30:00Z",
+      photo_url: null,
+      is_demo: true,
+      created_at: "2026-01-10T06:30:00Z"
+    }
+  ];
+
+  const DEMO_LINKS = [
+    {
+      id: "demo-link-1",
+      from_memory_id: "demo-mem-1",
+      to_memory_id: "demo-mem-2",
+      author_id: "demo-user-sneha",
+      created_at: "2024-05-10T02:20:00Z"
+    },
+    {
+      id: "demo-link-2",
+      from_memory_id: "demo-mem-4",
+      to_memory_id: "demo-mem-6",
+      author_id: "demo-user-ananya",
+      created_at: "2025-03-04T09:15:00Z"
+    }
+  ];
+
   const purgeSeedData = () => {
+    Object.assign(profileCache, DEMO_PROFILES);
     try {
       ["rtc_local_places", "rtc_local_memories", "rtc_local_links"].forEach((k) => {
         const arr = getLocalItems(k).filter((x) => !String(x.id).startsWith("seed-") && x.place_id !== "seed-place-1");
@@ -147,6 +347,7 @@ const Data = (() => {
       } catch (_) {}
     }
     const map = new Map();
+    DEMO_PLACES.forEach((p) => map.set(p.id, p));
     local.forEach((p) => map.set(p.id, p));
     remote.forEach((p) => map.set(p.id, { ...map.get(p.id), ...p }));
     return Array.from(map.values());
@@ -192,6 +393,7 @@ const Data = (() => {
       } catch (_) {}
     }
     const map = new Map();
+    DEMO_MEMORIES.forEach((m) => map.set(m.id, m));
     local.forEach((m) => map.set(m.id, m));
     remote.forEach((m) => map.set(m.id, { ...map.get(m.id), ...m }));
     return Array.from(map.values()).sort((a, b) =>
@@ -279,10 +481,46 @@ const Data = (() => {
       } catch (_) {}
     }
     const map = new Map();
+    DEMO_LINKS.forEach((l) => map.set(l.id, l));
     local.forEach((l) => map.set(l.id, l));
     remote.forEach((l) => map.set(l.id, l));
     return Array.from(map.values());
   };
+
+  // ---------- connect votes (upvotes / resonance) ----------
+  const CONNECT_VOTES_KEY = "rtc_connect_votes";
+
+  const getConnectVotes = () => {
+    try { return JSON.parse(localStorage.getItem(CONNECT_VOTES_KEY) || "[]"); } catch { return []; }
+  };
+
+  const hasConnectedMemory = (memoryId) => getConnectVotes().includes(memoryId);
+
+  const toggleConnectVote = (memoryId) => {
+    const votes = getConnectVotes();
+    const idx = votes.indexOf(memoryId);
+    let active;
+    if (idx >= 0) {
+      votes.splice(idx, 1);
+      active = false;
+    } else {
+      votes.push(memoryId);
+      active = true;
+    }
+    try { localStorage.setItem(CONNECT_VOTES_KEY, JSON.stringify(votes)); } catch (_) {}
+    return active;
+  };
+
+  const getConnectCount = (memory, links = []) => {
+    const base = Number(memory.connects || 0);
+    const linkedCount = links.filter(
+      (l) => l.from_memory_id === memory.id || l.to_memory_id === memory.id
+    ).length;
+    const userVoted = hasConnectedMemory(memory.id) ? 1 : 0;
+    return base + linkedCount + userVoted;
+  };
+
+  const isDemoPlace = (placeId) => String(placeId || "").startsWith("demo-");
 
   // ---------- storage tracking ----------
   const STORAGE_KEY = "rtc_storage_used_bytes";
@@ -353,6 +591,7 @@ const Data = (() => {
     listPlaces, createPlace, findPlaceNear,
     listMemories, listMemoriesForPlace, addMemory,
     addLink, listLinks,
+    hasConnectedMemory, toggleConnectVote, getConnectCount, isDemoPlace,
     uploadFile,
     getStorageUsed, getStorageLimit, getCurrentPlan, setPlan, fmtBytes, checkStorageFor,
     getLocalMemories

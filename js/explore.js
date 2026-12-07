@@ -71,6 +71,7 @@ const Explore = (() => {
       addPlaceMarker(p, s);
     }
     updateChip();
+    renderDemoDock();
 
     // Fit to all valid places only if user hasn't already set their location.
     if (placesData.length && !currentLocation && map) {
@@ -109,6 +110,8 @@ const Explore = (() => {
       lockLine = d <= R
         ? `<div class="pop-lock on">✨ You're here. Someone was here before you.</div>`
         : `<div class="pop-lock">📍 A trace is nearby — ${Math.round(d)} m away.<br /><small>Content unlocks within 50–100m.</small></div>`;
+    } else if (p.is_demo || Data.isDemoPlace(p.id)) {
+      lockLine = `<div class="pop-lock on">✨ Demo Spot · ${s.count} memories ranked by most connects</div>`;
     } else {
       lockLine = `<div class="pop-lock">🔒 Content stays locked until you physically reach the 50–100m radius.</div>`;
     }
@@ -126,6 +129,35 @@ const Explore = (() => {
       if (btn) btn.onclick = () => { App.openPlace(p); };
     });
     layer.addLayer(marker);
+  };
+
+  const renderDemoDock = () => {
+    const dock = document.getElementById("demo-dock");
+    if (!dock) return;
+    const demos = placesData.filter((p) => p.is_demo || Data.isDemoPlace(p.id));
+    if (!demos.length) {
+      dock.hidden = true;
+      return;
+    }
+    dock.hidden = false;
+    dock.innerHTML = `
+      <span class="demo-dock-label">✨ Demo Spots</span>
+      ${demos.map((p) => {
+        const s = stats(p.id);
+        return `<button class="demo-dock-btn" data-demo-id="${p.id}">
+          <span class="dd-name">${p.name}</span>
+          <span class="dd-count">${s.count}</span>
+        </button>`;
+      }).join("")}
+    `;
+    dock.querySelectorAll(".demo-dock-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = demos.find((x) => x.id === btn.dataset.demoId);
+        if (!p) return;
+        focusOn(p.lat, p.lng, 15);
+        App.openPlace(p);
+      });
+    });
   };
 
   const updateChip = () => {

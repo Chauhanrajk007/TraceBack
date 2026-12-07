@@ -2,6 +2,8 @@ const Place = (() => {
   let currentPlace = null;
   let currentMemories = [];
   let allLinks = [];
+  let sortMode = "top"; // "top" (most connects first) | "time" (chronological)
+  let demoSimulatedHere = false;
 
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
@@ -10,12 +12,13 @@ const Place = (() => {
 
   const R = () => CONFIG.UNLOCK_RADIUS_METERS || 100;
 
-  // A memory is readable when its unlock date has passed AND user is within radius (or it's theirs)
+  // A memory is readable when its unlock date has passed AND user is within radius (or demo/own)
   const readable = (m) => {
     const user = Data.currentUser();
     if (user && m.author_id === user.id) return { canOpen: true, mine: true };
     const unlocked = new Date(m.unlock_at).getTime() <= Date.now();
     if (!unlocked) return { canOpen: false, future: true };
+    if (demoSimulatedHere) return { canOpen: true, demo: true };
     const loc = Explore.getLocation();
     if (!loc) return { canOpen: false, noLoc: true };
     const dist = Geo.distanceMeters(m.lat, m.lng, loc.lat, loc.lng);
@@ -24,6 +27,9 @@ const Place = (() => {
 
   const show = async (place) => {
     currentPlace = place;
+    sortMode = "top";
+    // For demo places, unlock preview by default so the 2-3 memories & top-connect UI show immediately
+    demoSimulatedHere = !!(place && (place.is_demo || Data.isDemoPlace(place.id)));
     App.show("place");
     Explore.resize();
     await refresh();
@@ -40,6 +46,7 @@ const Place = (() => {
   };
 
   const placeDistance = () => {
+    if (demoSimulatedHere) return 18;
     const loc = Explore.getLocation();
     if (!loc || !isFinite(currentPlace.lat) || !isFinite(currentPlace.lng)) return null;
     return Geo.distanceMeters(currentPlace.lat, currentPlace.lng, loc.lat, loc.lng);
@@ -49,9 +56,13 @@ const Place = (() => {
   const render = () => {
     const body = document.getElementById("place-body");
     const people = new Set(currentMemories.map((m) => m.author_id)).size;
+    const totalConnects = currentMemories.reduce(
+      (sum, m) => sum + Data.getConnectCount(m, allLinks),
+      0
+    );
 
     body.innerHTML = `
-      ${renderHeader(people)}
+      ${renderHeader(people, totalConnects)}
       ${renderProximityBanner()}
       ${renderStoryTrail()}
       ${renderPeople()}
@@ -62,23 +73,50 @@ const Place = (() => {
   };
 
   // ---------- HEADER ----------
-  const renderHeader = (people) => `
-    <div class="place-header">
-      <h1 class="place-name">${esc(currentPlace.name)}</h1>
-      <p class="place-subtitle">${people > 0 ? "People were here before you." : "No traces yet. Be the first."}</p>
-      ${people > 0 ? `<p class="place-count">${people} ${people === 1 ? "person" : "people"} left something here</p>` : ""}
-    </div>`;
+  const renderHeader = (people, totalConnects) => {
+    const isDemo = currentPlace && (currentPlace.is_demo || Data.isDemoPlace(currentPlace.id));
+    return `
+      <div class="place-header">
+        ${isDemo ? `<div class="demo-pill">✨ Demo Spot · ${currentMemories.length} Memories</div>` : ""}
+        <h1 class="place-name">${esc(currentPlace.name)}</h1>
+        <p class="place-subtitle">${people > 0 ? "People were here before you." : "No traces yet. Be the first."}</p>
+        ${people > 0 ? `
+          <div class="place-metrics">
+            <span class="pm-chip">👥 ${people} ${people === 1 ? "person" : "people"}</span>
+            <span class="pm-chip">📝 ${currentMemories.length} ${currentMemories.length === 1 ? "memory" : "memories"}</span>
+            <span class="pm-chip accent">🤝 ${totalConnects} connects</span>
+          </div>` : ""}
+      </div>`;
+  };
 
   // ---------- PROXIMITY BANNER ----------
   const renderProximityBanner = () => {
+    const isDemo = currentPlace && (currentPlace.is_demo || Data.isDemoPlace(currentPlace.id));
+    if (demoSimulatedHere) {
+      return `
+        <div class="prox-banner here">
+          <span class="prox-icon">✨</span>
+          <div class="prox-text">
+            <b>${isDemo ? "Demo Preview Active — Standing within 18m" : "You're here. Someone was here before you."}</b>
+            <span>Showing unlocked memories at this spot, ranked by most connects first.</span>
+            <div class="px-actions">
+              <button class="btn btn-sm btn-ghost" id="demo-lock-toggle">🔒 Test 100m Geofence Lock</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
     const d = placeDistance();
     if (d == null) return `
       <div class="prox-banner wait">
         <span class="prox-icon">📍</span>
         <div class="prox-text">
           <b>Content is locked to this spot.</b>
-          <span>Memories only unlock when you physically stand within ${R()}m. Tap to find your location.</span>
-          <button class="btn btn-sm btn-primary" id="prox-locate">◎ Find my location</button>
+          <span>Memories only unlock when you physically stand within ${R()}m.</span>
+          <div class="px-actions">
+            <button class="btn btn-sm btn-primary" id="prox-locate">◎ Find my location</button>
+            <button class="btn btn-sm btn-ghost" id="demo-unlock-toggle">✨ Demo: Stand here</button>
+          </div>
         </div>
       </div>`;
     if (d <= R()) return `
@@ -95,12 +133,15 @@ const Place = (() => {
         <div class="prox-text">
           <b>${d <= 500 ? `A trace is nearby — ${Math.round(d)}m away.` : `You are ${Geo.fmtDistance(d)} away.`}</b>
           <span>Walk within ${R()}m of this spot to unlock the memories.</span>
-          <button class="btn btn-sm btn-ghost" id="prox-locate">◎ Refresh GPS</button>
+          <div class="px-actions">
+            <button class="btn btn-sm btn-ghost" id="prox-locate">◎ Refresh GPS</button>
+            <button class="btn btn-sm btn-primary" id="demo-unlock-toggle">✨ Demo: Stand here</button>
+          </div>
         </div>
       </div>`;
   };
 
-  // ---------- STORY TRAIL (chronological timeline) ----------
+  // ---------- STORY CARDS (Most Connected First + Best UI Card Design) ----------
   const renderStoryTrail = () => {
     if (!currentMemories.length) return `
       <section class="place-section">
@@ -111,52 +152,133 @@ const Place = (() => {
         </div>
       </section>`;
 
-    // Sort oldest first for the trail
-    const sorted = [...currentMemories].sort((a, b) => a.year - b.year);
+    const enriched = currentMemories.map((m) => ({
+      ...m,
+      _connects: Data.getConnectCount(m, allLinks),
+      _voted: Data.hasConnectedMemory(m.id)
+    }));
 
-    const items = sorted.map((m, i) => {
+    const topConnects = Math.max(...enriched.map((m) => m._connects));
+    const topId = enriched.find((m) => m._connects === topConnects && topConnects > 0)?.id;
+
+    const sorted = [...enriched].sort((a, b) => {
+      if (sortMode === "top") {
+        return b._connects - a._connects || a.year - b.year;
+      }
+      return a.year - b.year || b._connects - a._connects;
+    });
+
+    const items = sorted.map((m, idx) => {
       const st = readable(m);
       const author = Data.getDisplayName(m.author_id);
-      const isLast = i === sorted.length - 1;
+      const initial = (author || "S")[0].toUpperCase();
+      const isTop = m.id === topId;
 
-      let content;
       if (st.canOpen) {
-        content = `
-          <div class="trail-memory open">
-            <div class="trail-quote">"${esc(m.note)}"</div>
-            ${m.photo_url ? `<img class="trail-photo" src="${esc(m.photo_url)}" alt="photo" />` : ""}
-            <button class="btn btn-ghost btn-sm connect-btn" data-id="${m.id}">
-              🤝 I felt this too — Connect my story
-            </button>
-          </div>`;
-      } else if (st.future) {
-        const d = Geo.daysUntil(m.unlock_at);
-        content = `<div class="trail-locked"><span>⏳</span> Opens in ${d} day${d === 1 ? "" : "s"}</div>`;
-      } else {
-        const dist = st.dist != null ? `${Math.round(st.dist)}m away` : "Location unknown";
-        content = `<div class="trail-locked"><span>🔒</span> Walk to within ${R()}m to read this — ${dist}</div>`;
+        return `
+          <article class="memory-card ${isTop ? "is-top" : ""}">
+            <div class="mc-top-row">
+              <div class="mc-author">
+                <div class="mc-avatar ${isTop ? "top" : ""}">${esc(initial)}</div>
+                <div class="mc-author-info">
+                  <div class="mc-name-row">
+                    <span class="mc-name">${esc(author)}</span>
+                    <span class="mc-year-pill">${m.year}</span>
+                  </div>
+                  <div class="mc-sub">
+                    ${isTop ? `<span class="mc-top-badge">🔥 #1 Most Connected</span>` : `<span class="mc-rank">#${idx + 1} at this spot</span>`}
+                    ${m.tag ? `<span class="mc-tag">${esc(m.tag)}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <button
+                class="upvote-pill ${m._voted ? "active" : ""}"
+                data-vote-id="${m.id}"
+                title="I felt this too — Connect / Upvote"
+                aria-pressed="${m._voted}"
+              >
+                <span class="up-icon">🤝</span>
+                <span class="up-count">${m._connects}</span>
+              </button>
+            </div>
+
+            <blockquote class="mc-quote">“${esc(m.note)}”</blockquote>
+
+            ${m.photo_url ? `<img class="mc-photo" src="${esc(m.photo_url)}" alt="Memory photo" />` : ""}
+
+            <div class="mc-footer">
+              <span class="mc-felt-text">
+                ${m._connects} ${m._connects === 1 ? "person" : "people"} connected with this
+              </span>
+              <button class="btn btn-ghost btn-sm connect-btn" data-id="${m.id}">
+                ✍️ Connect my story
+              </button>
+            </div>
+          </article>`;
       }
 
+      if (st.future) {
+        const d = Geo.daysUntil(m.unlock_at);
+        return `
+          <article class="memory-card locked">
+            <div class="mc-top-row">
+              <div class="mc-author">
+                <div class="mc-avatar locked">⏳</div>
+                <div class="mc-author-info">
+                  <div class="mc-name-row">
+                    <span class="mc-name">${esc(author)}</span>
+                    <span class="mc-year-pill">${m.year}</span>
+                  </div>
+                  <div class="mc-sub"><span class="mc-rank">Time-sealed capsule</span></div>
+                </div>
+              </div>
+              <span class="upvote-pill readonly">🤝 ${m._connects}</span>
+            </div>
+            <div class="mc-locked-box">
+              <span>⏳</span>
+              <span>Sealed in time — opens in <b>${d} day${d === 1 ? "" : "s"}</b></span>
+            </div>
+          </article>`;
+      }
+
+      const dist = st.dist != null ? `${Math.round(st.dist)}m away` : "Location unknown";
       return `
-        <div class="trail-item">
-          <div class="trail-spine">
-            <div class="trail-dot ${st.canOpen ? "open" : "locked"}"></div>
-            ${!isLast ? `<div class="trail-line"></div>` : ""}
+        <article class="memory-card locked">
+          <div class="mc-top-row">
+            <div class="mc-author">
+              <div class="mc-avatar locked">🔒</div>
+              <div class="mc-author-info">
+                <div class="mc-name-row">
+                  <span class="mc-name">${esc(author)}</span>
+                  <span class="mc-year-pill">${m.year}</span>
+                </div>
+                <div class="mc-sub">
+                  ${isTop ? `<span class="mc-top-badge">🔥 #1 Most Connected</span>` : `<span class="mc-rank">#${idx + 1} at this spot</span>`}
+                </div>
+              </div>
+            </div>
+            <span class="upvote-pill readonly">🤝 ${m._connects}</span>
           </div>
-          <div class="trail-body">
-            <div class="trail-meta"><b>${esc(author)}</b> · ${m.year}</div>
-            ${content}
+          <div class="mc-locked-box">
+            <span>🔒</span>
+            <span>Walk within ${R()}m to unlock this memory — <b>${dist}</b></span>
           </div>
-        </div>`;
+        </article>`;
     }).join("");
 
     return `
       <section class="place-section">
-        <div class="section-head">
-          <h2>Stories</h2>
-          <p>What people experienced here, over time.</p>
+        <div class="section-head-row">
+          <div class="section-head">
+            <h2>Memories Here</h2>
+            <p>${sortMode === "top" ? "Ranked by most connects first — what resonated most at this spot." : "Ordered chronologically from earliest to latest."}</p>
+          </div>
+          <div class="sort-pills" role="tablist" aria-label="Sort memories">
+            <button class="sort-pill ${sortMode === "top" ? "active" : ""}" data-sort="top">🔥 Most Connected</button>
+            <button class="sort-pill ${sortMode === "time" ? "active" : ""}" data-sort="time">🕰️ Timeline</button>
+          </div>
         </div>
-        <div class="story-trail">${items}</div>
+        <div class="memory-cards-list">${items}</div>
       </section>`;
   };
 
@@ -198,13 +320,14 @@ const Place = (() => {
 
   // ---------- CONNECTED STORIES (Find someone like you) ----------
   const renderConnectedStories = () => {
-    const memIds = new Set(currentMemories.map((m) => m.id));
     const pairs = [];
 
     allLinks.forEach((l) => {
       const from = currentMemories.find((m) => m.id === l.from_memory_id);
       const to = currentMemories.find((m) => m.id === l.to_memory_id);
-      if (from && to) pairs.push({ earlier: from.year <= to.year ? from : to, later: from.year <= to.year ? to : from });
+      if (from && to && readable(from).canOpen && readable(to).canOpen) {
+        pairs.push({ earlier: from.year <= to.year ? from : to, later: from.year <= to.year ? to : from });
+      }
     });
 
     if (!pairs.length) return "";
@@ -259,6 +382,7 @@ const Place = (() => {
       UI.showToast("Finding your location…", false, true);
       try {
         const loc = await Geo.getCurrentPosition();
+        demoSimulatedHere = false;
         Explore.setUserLocation(loc, false);
         UI.hideToast();
         render();
@@ -266,6 +390,36 @@ const Place = (() => {
         UI.hideToast();
         UI.showToast(e.message, true);
       }
+    });
+
+    const demoUnlockBtn = document.getElementById("demo-unlock-toggle");
+    if (demoUnlockBtn) demoUnlockBtn.addEventListener("click", () => {
+      demoSimulatedHere = true;
+      render();
+      UI.showToast("Demo: Standing at this spot — memories unlocked!");
+    });
+
+    const demoLockBtn = document.getElementById("demo-lock-toggle");
+    if (demoLockBtn) demoLockBtn.addEventListener("click", () => {
+      demoSimulatedHere = false;
+      render();
+      UI.showToast("Testing 100m geofence lock");
+    });
+
+    document.querySelectorAll(".sort-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sortMode = btn.dataset.sort || "top";
+        render();
+      });
+    });
+
+    document.querySelectorAll(".upvote-pill[data-vote-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.voteId;
+        const active = Data.toggleConnectVote(id);
+        render();
+        UI.showToast(active ? "🤝 Connected with this memory" : "Removed connect");
+      });
     });
 
     document.querySelectorAll(".connect-btn").forEach((btn) => {
