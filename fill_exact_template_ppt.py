@@ -2,7 +2,7 @@ from pptx import Presentation
 from pptx.util import Pt
 
 TEMPLATE_PATH = r"C:\Users\Chauhan Raj K\.gemini\antigravity\brain\07eeef86-33ed-446c-a5dd-e629c2b5fb26\.user_uploaded\media_1796660912153_9f8cf011.pptx"
-OUTPUT_PATH = "TRACEBACK_URE2001_VIVA_VOCE.pptx"
+OUTPUT_PATH = "TRACEBACK_URE2001_VIVA_VOCE_FINAL.pptx"
 
 prs = Presentation(TEMPLATE_PATH)
 
@@ -126,7 +126,7 @@ for slide_idx, points in slides_content.items():
         p.space_after = Pt(12)
         p.line_spacing = 1.2
         r = p.add_run()
-        r.text = f"•  {point}"
+        r.text = point
         r.font.size = Pt(20)
 
 prs.save(OUTPUT_PATH)
