@@ -6,23 +6,53 @@ const Data = (() => {
 
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2));
 
-  const init = async () => {
-    if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY) {
-      throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY first.");
-    }
-    const { createClient } = window.supabase;
-    if (!createClient) throw new Error("Supabase JS library failed to load (check network).");
-    supabaseClient = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
-    supabaseClient.auth.onAuthStateChange((_event, session) => {
-      cachedSession = session;
-    });
+  const DEMO_SESSION_KEY = "rtc_demo_session";
+
+  const restoreDemoSession = () => {
     try {
-      const { data } = await supabaseClient.auth.getSession();
-      cachedSession = (data && data.session) || null;
+      const raw = localStorage.getItem(DEMO_SESSION_KEY);
+      cachedSession = raw ? JSON.parse(raw) : null;
     } catch {
       cachedSession = null;
     }
+  };
+
+  const isSupabaseReachable = async () => {
+    if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY) return false;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2000);
+      await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/`, {
+        method: "HEAD",
+        mode: "no-cors",
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const init = async () => {
     purgeSeedData();
+    const reachable = await isSupabaseReachable();
+    if (!reachable || !window.supabase || !window.supabase.createClient) {
+      supabaseClient = null;
+      restoreDemoSession();
+      return;
+    }
+    try {
+      supabaseClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        cachedSession = session;
+      });
+      const { data } = await supabaseClient.auth.getSession();
+      cachedSession = (data && data.session) || null;
+    } catch {
+      supabaseClient = null;
+      restoreDemoSession();
+    }
   };
 
   const DEMO_PROFILES = {
@@ -249,6 +279,13 @@ const Data = (() => {
 
   const register = async (username, password) => {
     const email = username.includes("@") ? username : `${username}@timebottle.local`;
+    if (!supabaseClient) {
+      const session = { user: { id: "demo-user-" + uid().slice(0, 8), email } };
+      cachedSession = session;
+      profileCache[session.user.id] = username;
+      try { localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(session)); } catch (_) {}
+      return { id: session.user.id, username: email, needsConfirmation: false };
+    }
     const { data, error } = await supabaseClient.auth.signUp({
       email,
       password,
@@ -293,6 +330,13 @@ const Data = (() => {
 
   const login = async (username, password) => {
     const email = username.includes("@") ? username : `${username}@timebottle.local`;
+    if (!supabaseClient) {
+      const session = { user: { id: "demo-user-" + uid().slice(0, 8), email } };
+      cachedSession = session;
+      profileCache[session.user.id] = username;
+      try { localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(session)); } catch (_) {}
+      return { id: session.user.id, username: email };
+    }
     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) throw new Error(authMessage(error.message));
     if (!data.session) throw new Error("Sign in succeeded but no session returned");
@@ -302,7 +346,10 @@ const Data = (() => {
 
   const logout = async () => {
     cachedSession = null;
-    await supabaseClient.auth.signOut();
+    try { localStorage.removeItem(DEMO_SESSION_KEY); } catch (_) {}
+    if (supabaseClient) {
+      try { await supabaseClient.auth.signOut(); } catch (_) {}
+    }
   };
 
   // ---------- localStorage fallback ----------
